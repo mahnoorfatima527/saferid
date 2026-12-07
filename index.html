@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SafeRide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="SafeRide is a GPS bus tracking system for live bus positions, arrival times and safety alerts.">
+<meta property="og:title" content="SafeRide · GPS Bus Tracking System"><meta property="og:description" content="Every college bus, tracked in real time."><meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="screen">
+<svg class="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#040c20"/><stop offset=".55" stop-color="#081a3d"/><stop offset="1" stop-color="#0c2a5e"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a4"/><stop offset=".5" stop-color="#dcb868"/><stop offset="1" stop-color="#b8892b"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#dcb868" stop-opacity=".5"/><stop offset="1" stop-color="#dcb868" stop-opacity="0"/></radialGradient>
+<filter id="blur6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="blur14" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#mbg)"/>
+<image href="assets/map-tiles.svg" width="1600" height="900" preserveAspectRatio="xMidYMax slice"/>
+<path d="M-120 140C180 240 420 120 700 230S1180 360 1420 250 1640 190 1720 210" fill="none" stroke="#0a3a86" stroke-opacity=".55" stroke-width="64" stroke-linecap="round" filter="url(#blur6)"/>
+<path d="M-120 140C180 240 420 120 700 230S1180 360 1420 250 1640 190 1720 210" fill="none" stroke="#3a78d8" stroke-opacity=".22" stroke-width="2"/>
+<path d="M-100 560L1700 330" fill="none" stroke="#7ea8ff" stroke-opacity=".13" stroke-width="3"/><path d="M300 -50L700 980" fill="none" stroke="#7ea8ff" stroke-opacity=".13" stroke-width="3"/><path d="M1100 -50L1350 980" fill="none" stroke="#7ea8ff" stroke-opacity=".13" stroke-width="3"/>
+<path d="M-100 300C200 380 330 250 620 330S980 470 1250 380 1560 250 1700 300" fill="none" stroke="#2f7be8" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+<path class="rt" pathLength="1" d="M-120 660C160 500 330 830 600 770C700 745 760 790 840 790C960 760 1120 880 1340 820C1480 790 1560 740 1720 700" fill="none" stroke="#dcb868" stroke-opacity=".55" stroke-width="16" stroke-linecap="round" filter="url(#blur14)"/>
+<path id="rtmain" class="rt" pathLength="1" d="M-120 660C160 500 330 830 600 770C700 745 760 790 840 790C960 760 1120 880 1340 820C1480 790 1560 740 1720 700" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+<path d="M-120 660C160 500 330 830 600 770C700 745 760 790 840 790C960 760 1120 880 1340 820C1480 790 1560 740 1720 700" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-linecap="round" stroke-dasharray="1 14"/>
+<g class="stp" style="--i:0"><circle cx="108" cy="625" r="9" fill="#081a3d" stroke="#dcb868" stroke-width="2.5"/><circle cx="108" cy="625" r="3" fill="#f0d98f"/></g><g class="stp" style="--i:1"><circle cx="434" cy="762" r="9" fill="#081a3d" stroke="#dcb868" stroke-width="2.5"/><circle cx="434" cy="762" r="3" fill="#f0d98f"/></g><g class="stp" style="--i:2"><circle cx="1052" cy="816" r="9" fill="#081a3d" stroke="#dcb868" stroke-width="2.5"/><circle cx="1052" cy="816" r="3" fill="#f0d98f"/></g><g class="stp" style="--i:3"><circle cx="1340" cy="820" r="9" fill="#081a3d" stroke="#dcb868" stroke-width="2.5"/><circle cx="1340" cy="820" r="3" fill="#f0d98f"/></g><g class="stp" style="--i:4"><circle cx="1540" cy="757" r="9" fill="#081a3d" stroke="#dcb868" stroke-width="2.5"/><circle cx="1540" cy="757" r="3" fill="#f0d98f"/></g>
+<g class="busdot"><circle r="16" fill="#dcb868" fill-opacity=".22"/><rect x="-12" y="-7.5" width="24" height="14" rx="4.5" fill="#f0d98f" stroke="#081a3d" stroke-width="2.2"/><rect x="-8.5" y="-4.5" width="17" height="5" rx="1.3" fill="#081a3d"/><circle cx="-6.5" cy="7.5" r="2.7" fill="#081a3d"/><circle cx="6.5" cy="7.5" r="2.7" fill="#081a3d"/><animateMotion dur="18s" repeatCount="indefinite" rotate="0"><mpath href="#rtmain"/></animateMotion></g>
+</svg>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top"><img class="blogo" src="assets/logo.png" alt="SafeRide logo"><span class="vr" aria-hidden="true"></span><span class="bt"><b>Safe<i>Ride</i></b><small data-i18n="sub">GPS Bus Tracking System</small></span></a>
+      <div class="navr">
+        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ur" aria-pressed="false">اردو</button></div>
+        <a class="pill" href="#signin" data-i18n="signin_nav">Sign in</a><a class="pill" href="signup.html" data-i18n="signup_nav">Sign up</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap hero" id="top">
+    <div class="col">
+      <p class="eyebrow" data-i18n="eyebrow">Precision tracking · Assured safety · Seamless transit</p>
+      <h1 data-i18n="h1">Every college bus, <em>tracked in real time.</em></h1>
+      <p class="lead" data-i18n="lead">Follow every journey as it unfolds, with precise live positions, dependable arrival forecasts and immediate safety alerts that keep students, families and the transport office assured.</p>
+      <div class="pillars">
+        <div class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3 data-i18n="p1t">Live Fleet Tracking</h3><p data-i18n="p1d">Every bus followed along its route, mile by mile.</p></div>
+        <div class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg><h3 data-i18n="p2t">Instant Safety Alerts</h3><p data-i18n="p2d">Emergency and speed alerts delivered the moment they occur.</p></div>
+        <div class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3 data-i18n="p3t">Secure Access</h3><p data-i18n="p3d">Credentials issued solely by the transport office.</p></div>
+      </div>
+      <svg class="pin" viewBox="-110 -170 220 200" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="pgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a4"/><stop offset=".5" stop-color="#dcb868"/><stop offset="1" stop-color="#b8892b"/></linearGradient><radialGradient id="phalo"><stop offset="0" stop-color="#dcb868" stop-opacity=".5"/><stop offset="1" stop-color="#dcb868" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="0" cy="0" rx="78" ry="20" fill="rgba(143,184,255,.06)" stroke="#8fb8ff" stroke-opacity=".5" stroke-width="1.5"/>
+        <ellipse class="ring r1" cx="0" cy="0" rx="78" ry="20" fill="none" stroke="#dcb868" stroke-width="2"/>
+        <ellipse class="ring r2" cx="0" cy="0" rx="78" ry="20" fill="none" stroke="#dcb868" stroke-width="2"/>
+        <ellipse cx="0" cy="0" rx="38" ry="10" fill="#dcb868" fill-opacity=".22"/>
+        <g class="bob"><circle cx="0" cy="-86" r="100" fill="url(#phalo)"/>
+        <path d="M0 0C0 0-44-58-44-88A44 44 0 0 1 44-88C44-58 0 0 0 0Z" fill="url(#pgold)"/>
+        <path d="M-33-96A33 33 0 0 1-10-120" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="0" cy="-88" r="20" fill="#081a3d"/><circle cx="0" cy="-88" r="20" fill="none" stroke="#f6e3a4" stroke-width="2"/><circle cx="0" cy="-88" r="7" fill="#f0d98f"/></g>
+      </svg>
+    </div>
+    <div class="card" id="signin">
+      <div><h2 data-i18n="card_t">Sign in</h2><p class="sub" data-i18n="card_s">Please enter the credentials issued by your transport office to continue.</p></div>
+      <form id="f" novalidate>
+        <div class="field"><label for="u" data-i18n="l_user">Username</label><input id="u" type="text" autocomplete="username" autocapitalize="off" data-i18n-ph="ph_user" placeholder="Your username"></div>
+        <div class="field"><label for="p" data-i18n="l_pass">Password</label><div class="inp"><input id="p" type="password" autocomplete="current-password" data-i18n-ph="ph_pass" placeholder="Your password"><button type="button" class="eye" id="eye" aria-pressed="false" data-i18n="show">Show</button></div><p class="caps" id="caps" hidden data-i18n="caps">Caps Lock is on</p></div>
+        <div class="row"><label class="chk"><input type="checkbox" id="rem"> <span data-i18n="keep">Keep me signed in</span></label><button type="button" class="lnk" id="helpBtn" aria-haspopup="dialog" data-i18n="assist">Need assistance?</button></div>
+        <p class="msg" id="m" role="alert"></p>
+        <button class="btn" id="go" type="submit"><span id="goT">Sign in</span></button>
+      </form>
+      <p class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-i18n="note">Accounts are created by the transport office once your name, department, contact number and CNIC have been submitted.</span></p>
+    </div>
+  </div>
+  <footer><div class="wrap">
+    <p>© <b>G-1</b> All Rights Reserved</p>
+    <a class="flink" href="about.html" data-i18n="about">About the project</a>
+  </div></footer>
+</div>
+
+<div class="welcome" id="welcome" hidden aria-live="polite"><div class="wb"><img src="assets/logo.png" alt=""><h2 id="wT">Welcome</h2><p id="wS"></p><div class="bar"><i></i></div><a id="wGo" href="student.html" data-i18n="cont">Continue</a></div></div>
+
+<dialog id="helpDlg" aria-labelledby="hT">
+  <div class="dh">
+    <span class="dico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8M12 17h.01"/></svg></span>
+    <div><h2 id="hT" data-i18n="h_t">Need assistance?</h2><p data-i18n="h_s">We are glad to help you reach your account.</p></div>
+    <button type="button" class="x" id="helpX" aria-label="Close">×</button>
+  </div>
+  <div class="db" id="helpView">
+    <h3 data-i18n="h_a">How to get access</h3>
+    <ol class="tl">
+      <li><b data-i18n="s1t">Submit your details</b><span data-i18n="s1d">Your name, department, contact number and CNIC, to the transport office.</span></li>
+      <li><b data-i18n="s2t">Await approval</b><span data-i18n="s2d">The transport office reviews and approves your request.</span></li>
+      <li><b data-i18n="s3t">Receive your credentials</b><span data-i18n="s3d">Your username and password are issued to you personally.</span></li>
+    </ol>
+    <div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><p><b data-i18n="fp_q">Forgotten your password?</b> <span data-i18n="fp_d">Please contact the transport office, who will gladly reset it for you.</span></p><button type="button" class="lnk" id="resetOpen" data-i18n="fp_btn">Request a reset</button></div></div>
+    <h3 data-i18n="h_c">Contact the transport office</h3>
+    <div class="contact" id="contact"></div>
+  </div>
+  <div class="db" id="resetView" hidden>
+    <h3 data-i18n="rs_t">Request a password reset</h3>
+    <form id="rf" novalidate>
+      <div class="field"><label for="ru" data-i18n="l_user">Username</label><input id="ru" type="text" autocomplete="username" autocapitalize="off" data-i18n-ph="ph_user" placeholder="Your username"></div>
+      <div class="field"><label for="rp" data-i18n="rs_p">Registered phone number</label><div class="inp pfx"><span class="cc" dir="ltr">+92</span><input id="rp" type="text" inputmode="numeric" autocomplete="tel-national" dir="ltr" placeholder="3XX XXXXXXX"></div></div>
+      <p class="msg" id="rm" role="alert"></p>
+      <button class="btn" type="submit"><span data-i18n="rs_b">Send request</span></button>
+    </form>
+    <button type="button" class="lnk back" id="resetBack" data-i18n="back">Back</button>
+  </div>
+</dialog>
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SafeRide Driver</title>
+<meta name="description" content="SafeRide GPS bus tracking system.">
+<link rel="icon" href="assets/favicon.png">
+<script>try{var t=localStorage.getItem("sr_theme");if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/light-theme.css">
+<style id="dark-theme-inline">
+/* SafeRide dark theme v3: sans-serif headings, several accent colours, sidebar unchanged. */
+
+/* ---- headings: one clean sans-serif font ---- */
+:root:not([data-theme="light"]) h1,
+:root:not([data-theme="light"]) h2,
+:root:not([data-theme="light"]) .head h1{
+  font-family:var(--f);
+  font-weight:800;
+  letter-spacing:-.025em;
+}
+:root:not([data-theme="light"]) .head{
+  background:linear-gradient(135deg,rgba(15,40,88,.7),rgba(8,26,61,.55));
+  border:1px solid rgba(148,163,200,.18);
+  border-radius:22px;
+  box-shadow:0 24px 50px -30px rgba(0,0,0,.7);
+}
+:root:not([data-theme="light"]) .head::after{display:none}
+:root:not([data-theme="light"]) .head h1{
+  font-size:clamp(34px,4.4vw,52px);
+  color:#ffffff;
+  margin:0 0 16px;
+}
+:root:not([data-theme="light"]) .head h1::after{
+  background:linear-gradient(90deg,#7dd3fc,#60a5fa);
+  height:3px;
+  width:72px;
+}
+/* eyebrow: plain sans text in teal, not monospace */
+:root:not([data-theme="light"]) .eyebrow{
+  font:600 14px var(--f);
+  letter-spacing:0;
+  text-transform:none;
+  color:#7dd3fc;
+}
+:root:not([data-theme="light"]) .eyebrow::before{background:#7dd3fc}
+:root:not([data-theme="light"]) .head .sub{
+  color:#c3cde3;
+  font-size:17px;
+  line-height:1.65;
+  margin:0;
+}
+
+/* ---- stat cards: each gets its own accent colour ---- */
+:root:not([data-theme="light"]) .kpi{
+  background:linear-gradient(160deg,rgba(15,40,88,.6),rgba(8,26,61,.7));
+  border:1px solid rgba(148,163,200,.16);
+  border-radius:18px;
+}
+:root:not([data-theme="light"]) .kpi:nth-child(1){border-left:3px solid #fbbf24}
+:root:not([data-theme="light"]) .kpi:nth-child(2){border-left:3px solid #7dd3fc}
+:root:not([data-theme="light"]) .kpi:nth-child(3){border-left:3px solid #f87171}
+:root:not([data-theme="light"]) .kpi:nth-child(4){border-left:3px solid #60a5fa}
+:root:not([data-theme="light"]) .kpi span,
+:root:not([data-theme="light"]) .kpi small{
+  font:600 13px var(--f);
+  letter-spacing:0;
+  text-transform:none;
+  color:#b9c6e2;
+}
+:root:not([data-theme="light"]) .kpi b{
+  font:800 34px var(--f);
+  color:#ffffff;
+}
+
+/* ---- cards and their titles ---- */
+:root:not([data-theme="light"]) .panel{
+  background:linear-gradient(160deg,rgba(15,40,88,.55),rgba(8,26,61,.68));
+  border:1px solid rgba(148,163,200,.16);
+  border-top:2px solid rgba(125,211,252,.5);
+  border-radius:20px;
+  box-shadow:0 22px 50px -28px rgba(0,0,0,.8);
+}
+:root:not([data-theme="light"]) .ph h2{
+  font:700 18px var(--f);
+  letter-spacing:-.01em;
+  text-transform:none;
+  color:#ffffff;
+}
+:root:not([data-theme="light"]) .ph h2::before{
+  background:#7dd3fc;
+  box-shadow:0 0 0 4px rgba(125,211,252,.16);
+}
+
+/* ---- buttons and table ---- */
+:root:not([data-theme="light"]) .btn:not(.ghost):not(.danger){
+  font-weight:700;
+  background:linear-gradient(135deg,#fde68a,#f59e0b);
+  color:#1c1500;
+}
+:root:not([data-theme="light"]) th{
+  font:600 12.5px var(--f);
+  letter-spacing:0;
+  text-transform:none;
+  color:#93c5fd;
+  border-bottom:1px solid rgba(148,163,200,.25);
+}
+:root:not([data-theme="light"]) td{
+  color:#e8edf8;
+  border-bottom:1px solid rgba(148,163,200,.1);
+}
+
+/* v4: stronger selectors so these rules win over older styles */
+:root:not([data-theme="light"]) .panel .ph h2{
+  font:700 18px var(--f) !important;
+  letter-spacing:-.01em !important;
+  text-transform:none !important;
+  color:#ffffff !important;
+}
+:root:not([data-theme="light"]) .panel table th,
+:root:not([data-theme="light"]) table thead th{
+  font:600 12.5px var(--f) !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+  color:#93c5fd !important;
+}
+
+/* v5: darker centre area behind the cards, so the cards stand out */
+:root:not([data-theme="light"]) main{
+  background:linear-gradient(180deg,rgba(2,6,15,.55),rgba(2,6,15,.42));
+  min-height:100svh;
+}
+
+/* v6: card titles (ALL ALERTS, BUS RECORDS) and table headers */
+:root:not([data-theme="light"]) .panel > .ph > h2{
+  font:700 20px var(--f) !important;
+  letter-spacing:-.01em !important;
+  text-transform:none !important;
+  color:#f8fafc !important;
+  gap:12px !important;
+}
+:root:not([data-theme="light"]) .panel > .ph > h2::before{
+  width:4px !important;
+  height:20px !important;
+  border-radius:4px !important;
+  background:linear-gradient(180deg,#7dd3fc,#38bdf8) !important;
+  box-shadow:0 0 12px rgba(125,211,252,.5) !important;
+}
+:root:not([data-theme="light"]) .panel table th{
+  font:600 13px var(--f) !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+  color:#93c5fd !important;
+}
+
+/* v8: containers, refined. Even spacing, one accent, consistent corners. */
+:root:not([data-theme="light"]) .head{
+  background:linear-gradient(135deg,rgba(15,40,88,.7),rgba(8,26,61,.55)) !important;
+  border:1px solid rgba(148,163,200,.18) !important;
+  border-radius:20px !important;
+  box-shadow:0 20px 44px -30px rgba(0,0,0,.75) !important;
+  padding:26px 28px 22px !important;
+  margin-bottom:18px !important;
+}
+:root:not([data-theme="light"]) .panel,
+:root:not([data-theme="light"]) .kpi{
+  background:linear-gradient(160deg,rgba(15,40,88,.55),rgba(8,26,61,.7)) !important;
+  border:1px solid rgba(148,163,200,.16) !important;
+  border-top:2px solid rgba(125,211,252,.45) !important;
+  border-radius:20px !important;
+  box-shadow:0 18px 40px -28px rgba(0,0,0,.8) !important;
+  padding:22px 24px !important;
+  margin-bottom:18px !important;
+}
+:root:not([data-theme="light"]) .kpi{border-top:2px solid rgba(125,211,252,.3) !important}
+:root:not([data-theme="light"]) .panel > .ph{
+  margin-bottom:18px !important;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(148,163,200,.12);
+}
+:root:not([data-theme="light"]) .panel > .ph > h2{
+  font-size:19px !important;
+  color:#f8fafc !important;
+}
+:root:not([data-theme="light"]) .panel > .ph > h2::before{
+  background:#7dd3fc !important;
+  box-shadow:0 0 10px rgba(125,211,252,.45) !important;
+}
+:root:not([data-theme="light"]) .panel table th{
+  font-size:12.5px !important;
+  color:#93c5fd !important;
+}
+
+/* v9: cards that have a title directly under .panel (e.g. FLEET STATUS), and fitting tables */
+:root:not([data-theme="light"]) .panel > h2{
+  font:700 19px var(--f) !important;
+  letter-spacing:-.01em !important;
+  text-transform:none !important;
+  color:#f8fafc !important;
+  margin:0 0 18px !important;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(148,163,200,.12);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+:root:not([data-theme="light"]) .panel > h2::before{
+  content:"";
+  width:4px;
+  height:20px;
+  border-radius:4px;
+  background:#7dd3fc;
+  box-shadow:0 0 10px rgba(125,211,252,.45);
+}
+:root:not([data-theme="light"]) .tw{overflow-x:auto}
+:root:not([data-theme="light"]) .tw table{min-width:0}
+:root:not([data-theme="light"]) td{white-space:nowrap}
+:root:not([data-theme="light"]) td:last-child{white-space:normal}
+
+/* v10: bring back gold as a brand accent (title bars, heading underline, card top edge) */
+:root:not([data-theme="light"]) .head h1::after{
+  background:linear-gradient(90deg,#f0d98f,#b8892b) !important;
+  box-shadow:0 0 12px rgba(240,217,143,.45) !important;
+}
+:root:not([data-theme="light"]) .panel > .ph > h2::before,
+:root:not([data-theme="light"]) .panel > h2::before{
+  background:linear-gradient(180deg,#f0d98f,#b8892b) !important;
+  box-shadow:0 0 10px rgba(240,217,143,.45) !important;
+}
+:root:not([data-theme="light"]) .panel,
+:root:not([data-theme="light"]) .kpi{
+  border-top:2px solid rgba(240,217,143,.5) !important;
+}
+:root:not([data-theme="light"]) .kpi{border-top:2px solid rgba(240,217,143,.35) !important}
+
+/* v12: calmer, professional palette. Gold is the single accent; everything else is neutral. Green = live status only. */
+:root:not([data-theme="light"]) .kpi,:root:not([data-theme="light"]) .kpi:nth-child(n){border-left:1px solid rgba(148,163,200,.16) !important;border-top:2px solid rgba(240,217,143,.35) !important}
+:root:not([data-theme="light"]) .kpi:nth-child(n) b{color:#ffffff !important}
+:root:not([data-theme="light"]) .kpi span,
+:root:not([data-theme="light"]) .kpi small{color:#9aa9c7 !important}
+:root:not([data-theme="light"]) .eyebrow{color:#b9c6e2 !important}
+:root:not([data-theme="light"]) .eyebrow::before{background:#f0d98f !important}
+:root:not([data-theme="light"]) .panel table th{color:#9aa9c7 !important}
+:root:not([data-theme="light"]) .panel > .ph > h2,
+:root:not([data-theme="light"]) .panel > h2{color:#ffffff !important}
+
+</style>
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-role="driver">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="SafeRide logo"><span class="vr" aria-hidden="true"></span><span><b>Safe<i>Ride</i></b><small>GPS Bus Tracking System</small></span></a>
+  <div class="who"><span class="chip"><i></i><span id="who">Signed in</span></span><a class="out" id="out" href="index.html">Log out</a></div>
+</div></header>
+
+<main id="main"><div class="wrap">
+  <div class="head"><div class="hrow"><div><p class="eyebrow">Driver dashboard</p><h1><span id="gr">Good morning</span>, <span id="nm">Driver</span></h1><p class="sub">Your route, your passengers and one-touch emergency help on a single screen.</p></div><span class="schip" id="schip"><i></i><span>Trip in progress</span></span></div></div>
+  <div class="grid">
+    <div class="stack">
+      <section class="panel o3">
+        <div class="ph"><h2>Route and boarding</h2><span class="pill ok" id="trip">Trip in progress</span></div>
+        <ul class="stops" id="stops"></ul>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px"><span>Passengers on board: <b id="onb">0</b></span><button class="btn ghost" id="tripBtn" type="button">End trip</button></div>
+      </section>
+      <section class="panel o4"><div class="ph"><h2>Live position</h2><span class="live"><i></i>Live</span></div><div class="map" id="map"></div></section>
+    </div>
+    <aside class="stack">
+      <section class="panel gauge o1">
+        <h2>Speed</h2>
+        <svg viewBox="0 0 240 150" role="img" aria-label="Speedometer">
+          <path d="M20 125A100 100 0 0 1 220 125" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="14" stroke-linecap="round"/>
+          <path id="arc" pathLength="100" d="M20 125A100 100 0 0 1 220 125" fill="none" stroke="#3ddc97" stroke-width="14" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset .8s linear,stroke .3s"/>
+          <text id="gv" x="120" y="108" text-anchor="middle" class="gv">0</text><text x="120" y="132" text-anchor="middle" class="gu">KM/H</text>
+        </svg>
+        <p class="sample" id="gnote">Speed limit on this route: 45 km/h</p>
+      </section>
+      <section class="panel sos o2"><h2>Emergency</h2><button class="sosb" id="sos" type="button" aria-label="Send SOS alert">SOS</button><p>One press alerts the transport office and registered mobile numbers.</p></section>
+    </aside>
+  </div>
+</div></main>
+<footer><div class="wrap">
+  <p>© <b>G-1</b> · 2024 Batch · Final Year Project</p>
+</div></footer>
+<script src="js/api.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/gmap-config.js"></script>
+<script src="js/gmap.js"></script>
+<script id="osm-map-inline">
+/* OpenStreetMap layer for SafeRide: real streets, no key or card needed.
+   Used only when no Google Maps key is set in js/gmap-config.js. */
+(function(w){
+  if(w.GOOGLE_MAPS_KEY && w.GOOGLE_MAPS_KEY.indexOf('PASTE')<0) return;
+  if(!w.SR || !SR.LiveMap) return;
+  var LL=SR.LL, Orig=SR.LiveMap, hs=[], pend=[], ready=false;
+
+  var css=document.createElement('link');
+  css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+  document.head.appendChild(css);
+  var js=document.createElement('script');
+  js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  js.onload=function(){ready=true;pend.splice(0).forEach(function(a){build(a[0],a[1],a[2])})};
+  document.head.appendChild(js);
+
+  function at(pts,f){var L=[0],i;for(i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+    var d=Math.min(Math.max(f,0),.9999)*L[L.length-1];for(i=1;i<L.length-1&&L[i]<d;i++);
+    var k=(d-L[i-1])/((L[i]-L[i-1])||1);return{lat:pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,lng:pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k}}
+
+  function build(el,idx,o){
+    var h=el._osm;
+    if(h){h.clear()}
+    else{
+      var d=document.createElement('div');d.className='map osm';
+      el.parentNode.insertBefore(d,el.nextSibling);
+      var map=L.map(d,{zoomControl:true,attributionControl:true});
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+      h={map:map,items:[],clear:function(){h.items.forEach(function(x){x.remove()});h.items=[];clearInterval(h.t)}};
+      el._osm=h;el.style.display='none';hs.push(h);
+    }
+    var map=h.map,bounds=[],buses=[];
+    idx.forEach(function(i){
+      var r=SR.ROUTES[i],pts=LL[r.id];if(!pts)return;
+      pts.forEach(function(p){bounds.push([p[0],p[1]])});
+      h.items.push(L.polyline(pts,{color:r.color,weight:4,opacity:.9}).addTo(map));
+      r.stops.forEach(function(n,k){
+        var mine=o&&o.mine&&k===SR.MINE,q=at(pts,SR.FR[k]);
+        h.items.push(L.circleMarker([q.lat,q.lng],{radius:mine?8:5,color:'#f0d98f',weight:2,fillColor:mine?'#dcb868':'#081a3d',fillOpacity:1}).bindTooltip(SR.esc(n)).addTo(map));
+      });
+      var bus=L.marker(pts[0],{icon:L.divIcon({className:'osm-bus',iconSize:null,
+        html:'<div style="background:'+r.color+';color:#0a1a36;font:700 11px Inter,sans-serif;padding:3px 7px;border-radius:6px;border:2px solid #0a1a36;white-space:nowrap">'+SR.esc(r.bus)+'</div>'})});
+      bus.bindPopup(function(){var s=SR.state(i);return '<div style="color:#0a1a36;font:600 13px Inter,sans-serif"><b>'+SR.esc(r.bus)+'</b><br>'+(s.offline&&SRF.live?'No signal':Math.round(s.speed)+' km/h')+' · next: '+SR.esc(s.next)+'</div>'});
+      bus.addTo(map);h.items.push(bus);buses.push([bus,i,pts]);
+    });
+    if(bounds.length)map.fitBounds(bounds,{padding:[40,40]});
+    function tick(){buses.forEach(function(x){var q=at(x[2],SR.state(x[1]).p);x[0].setLatLng([q.lat,q.lng])})}
+    tick();h.t=setInterval(tick,1000);
+    setTimeout(function(){map.invalidateSize()},50);
+  }
+
+  w.SRMAPS={refresh:function(){hs.forEach(function(h){h.map.invalidateSize()})}};
+  SR.LiveMap=function(el,idx,o){var m=new Orig(el,idx,o);if(ready)build(el,idx,o);else pend.push([el,idx,o]);return m};
+})(window);
+
+</script>
+<script src="js/pages/driver.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>
