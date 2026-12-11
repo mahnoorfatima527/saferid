@@ -13,6 +13,7 @@ CREATE TABLE requests (
   cnic        CHAR(13)     NOT NULL,
   phone       VARCHAR(15)  NOT NULL,            -- +923460602252
   email       VARCHAR(120) NOT NULL,
+  photo       MEDIUMTEXT,
   role        ENUM('student','driver','admin') NOT NULL,
   dept        VARCHAR(80),                      -- students
   roll_no     VARCHAR(30),                      -- students
@@ -35,6 +36,7 @@ CREATE TABLE users (
   cnic          CHAR(13) UNIQUE,
   phone         VARCHAR(15)  NOT NULL,
   email         VARCHAR(120) NOT NULL,
+  photo         MEDIUMTEXT,
   role          ENUM('student','driver','admin') NOT NULL,
   status        ENUM('approved','suspended') NOT NULL DEFAULT 'approved',
   request_id    INT,
