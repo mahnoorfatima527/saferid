@@ -1,0 +1,186 @@
+/* SafeRide light theme: warm ivory and navy, matching the sign-in page.
+   Loaded after theme.css. Only affects light mode; the dark theme is unchanged. */
+
+:root[data-theme="light"]{
+  --f:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fh:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --txt:#16254a; --mist:#3d4d6e; --dim:#5b6780; --accent:#8a6410;
+  --bg:#f7f3ea; --bgA:rgba(220,184,104,.22); --bgB:rgba(29,59,108,.08);
+  --panel:#fffdf8; --sub:#faf6ec; --fld:#fdfbf5;
+  --hair:rgba(8,26,61,.08); --hair2:rgba(8,26,61,.16);
+  --bd:rgba(8,26,61,.1); --bd2:rgba(184,137,43,.42);
+  --ok:#13804d; --warn:#8f5f00; --crit:#b42332;
+  color-scheme:light;
+}
+
+/* calm, warm page background instead of cold grey-blue */
+:root[data-theme="light"] body{
+  background:
+    radial-gradient(900px 500px at 92% -10%,rgba(220,184,104,.20),transparent 70%),
+    radial-gradient(800px 500px at -8% 35%,rgba(29,59,108,.07),transparent 70%),
+    #f7f3ea;
+  color:var(--txt);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* cards: soft white with a gold top edge and gentle shadow */
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .kpi{
+  background:var(--panel);
+  border:1px solid rgba(8,26,61,.08);
+  border-top:3px solid rgba(220,184,104,.75);
+  border-radius:18px;
+  box-shadow:0 1px 2px rgba(8,26,61,.05),0 14px 34px -22px rgba(8,26,61,.28);
+  backdrop-filter:none;
+}
+:root[data-theme="light"] .panel:hover{
+  box-shadow:0 1px 2px rgba(8,26,61,.06),0 20px 40px -24px rgba(8,26,61,.32);
+}
+
+/* headings: same navy and weight as the sign-in page */
+:root[data-theme="light"] h1,
+:root[data-theme="light"] h2,
+:root[data-theme="light"] h3{
+  color:#081a3d;
+  font-family:var(--fh);
+  font-weight:700;
+  letter-spacing:-.015em;
+}
+:root[data-theme="light"] .head .sub,
+:root[data-theme="light"] .sub{color:var(--mist)}
+:root[data-theme="light"] .ph h2::before{background:var(--gold-deep);box-shadow:0 0 0 4px rgba(184,137,43,.16)}
+
+/* header and sidebar stay navy, like the sign-in page */
+:root[data-theme="light"] .top{
+  background:linear-gradient(180deg,rgba(8,26,61,.97),rgba(15,42,92,.94));
+  border-bottom:0;
+}
+:root[data-theme="light"] .side{background:linear-gradient(180deg,#081a3d,#0a1f48)}
+
+/* form fields: clear borders, warm white, easy to read */
+:root[data-theme="light"] input,
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea{
+  background:#fdfbf5;
+  color:var(--txt);
+  border:1px solid rgba(8,26,61,.16);
+  border-radius:10px;
+}
+:root[data-theme="light"] input:focus,
+:root[data-theme="light"] select:focus,
+:root[data-theme="light"] textarea:focus{
+  border-color:var(--gold-deep);
+  box-shadow:0 0 0 3px rgba(220,184,104,.28);
+  outline:none;
+}
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder{color:#7d8aa5}
+
+/* buttons */
+:root[data-theme="light"] .btn:not(.ghost):not(.danger){
+  background:linear-gradient(180deg,#f0d98f,#dcb868);
+  color:#081a3d;
+  font-weight:700;
+  box-shadow:0 6px 16px -8px rgba(184,137,43,.7);
+}
+:root[data-theme="light"] .btn.ghost{
+  color:#081a3d;
+  border:1px solid rgba(8,26,61,.2);
+}
+:root[data-theme="light"] .btn.ghost:hover{background:rgba(220,184,104,.14)}
+
+/* tabs */
+:root[data-theme="light"] .tab{color:var(--mist)}
+:root[data-theme="light"] .tab[aria-selected="true"]{
+  background:linear-gradient(180deg,#f0d98f,#dcb868);
+  color:#081a3d;
+}
+
+/* tables: lighter rules, comfortable rows */
+:root[data-theme="light"] th{color:var(--dim);letter-spacing:.1em}
+:root[data-theme="light"] td{border-bottom:1px solid rgba(8,26,61,.06)}
+:root[data-theme="light"] tbody tr:hover{background:rgba(220,184,104,.1)}
+
+/* status pills: slightly deeper colours so they read clearly on white */
+:root[data-theme="light"] .pill.ok{color:#0f6b41;background:rgba(19,128,77,.07)}
+:root[data-theme="light"] .pill.warn{color:#8f5f00;background:rgba(220,160,40,.1)}
+:root[data-theme="light"] .pill.crit{color:#b42332;background:rgba(180,35,50,.06)}
+
+/* easier reading: a little more air between lines and sections */
+:root[data-theme="light"] p,
+:root[data-theme="light"] li{line-height:1.65}
+:root[data-theme="light"] .panel + .panel{margin-top:16px}
+
+/* ---- fixes: blocks that still picked up the dark theme's blue backgrounds ---- */
+
+/* page heading block (Alerts, Requests, Overview...) */
+:root[data-theme="light"] .head{
+  background:linear-gradient(120deg,#ffffff,#fbf7ec);
+  border:1px solid rgba(184,137,43,.35);
+  border-radius:18px;
+  box-shadow:0 1px 2px rgba(8,26,61,.05),0 14px 34px -22px rgba(8,26,61,.28);
+}
+:root[data-theme="light"] .head::after{opacity:.25}
+:root[data-theme="light"] .head h1{color:#081a3d}
+:root[data-theme="light"] .head h1::after{background:linear-gradient(90deg,#dcb868,#b8892b)}
+:root[data-theme="light"] .head .sub{color:#4a5a78}
+:root[data-theme="light"] .eyebrow{color:#8a6410;font-weight:700}
+
+/* card titles: deep gold on white, easy to read */
+:root[data-theme="light"] .ph h2{color:#081a3d;font-weight:700}
+:root[data-theme="light"] .ph h2::before{background:#b8892b}
+
+/* empty states */
+:root[data-theme="light"] .empty{color:#4a5a78;border:1px dashed rgba(184,137,43,.4)}
+:root[data-theme="light"] .empty b{color:#081a3d}
+:root[data-theme="light"] .empty svg{stroke:#8a6410;opacity:1}
+
+/* top-right controls */
+:root[data-theme="light"] .theme,
+:root[data-theme="light"] .chip{
+  background:#ffffff;
+  color:#081a3d;
+  border:1px solid rgba(184,137,43,.4);
+  box-shadow:0 2px 6px -3px rgba(8,26,61,.2);
+}
+:root[data-theme="light"] .theme{color:#8a6410}
+:root[data-theme="light"] .mctl button{background:#ffffff;color:#081a3d;border-color:rgba(184,137,43,.45)}
+:root[data-theme="light"] .mctl button:hover{background:#fbf3dc}
+
+/* header text stays readable on the navy bar */
+:root[data-theme="light"] .top .brand b,
+:root[data-theme="light"] .top .chip{color:#fff}
+:root[data-theme="light"] .top .chip{background:rgba(8,26,61,.6);border-color:rgba(220,184,104,.5)}
+:root[data-theme="light"] .top .theme{background:rgba(8,26,61,.6);color:#f0d98f}
+
+/* tiles and panels inside pages: keep white */
+:root[data-theme="light"] .kpi{background:#fffdf8}
+:root[data-theme="light"] .kpi b{color:#081a3d}
+:root[data-theme="light"] .kpi span{color:#4a5a78}
+
+/* ---- sidebar: brighter, clearer labels on the navy background ---- */
+:root[data-theme="light"] .side{
+  background:linear-gradient(180deg,#081a3d 0%,#0c2350 100%);
+  border-right:1px solid rgba(220,184,104,.25);
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.03);
+}
+:root[data-theme="light"] .side a[data-n]{
+  color:#d5dff2;
+  font-weight:600;
+  font-size:15px;
+}
+:root[data-theme="light"] .side a[data-n] svg{stroke:#c3cfe8}
+:root[data-theme="light"] .side a[data-n]:hover{
+  color:#f0d98f;
+  background:rgba(220,184,104,.1);
+}
+:root[data-theme="light"] .side a[data-n]:hover svg{stroke:#f0d98f}
+:root[data-theme="light"] .side a[aria-current]{
+  color:#f0d98f;
+  background:rgba(220,184,104,.16);
+  box-shadow:inset 3px 0 0 #dcb868;
+}
+:root[data-theme="light"] .side a[aria-current] svg{stroke:#f0d98f}
+:root[data-theme="light"] .side .bd{background:#dcb868;color:#081a3d;font-weight:700}

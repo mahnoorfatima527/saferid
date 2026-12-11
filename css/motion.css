@@ -1,0 +1,26 @@
+/* SafeRide motion. Movement is switched off by the device's "reduce motion" setting; fades and colour changes always run. */
+@keyframes sr-fade{from{opacity:0}}
+@keyframes sr-rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes sr-in-right{from{opacity:0;transform:translateX(40px)}}
+@keyframes sr-sheen{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@keyframes sr-glow{50%{box-shadow:0 0 0 9px rgba(220,184,104,.16)}}
+
+.card:not(.shake){animation:sr-fade .7s .15s both}
+section[id^="p-"]:not([hidden]){animation:sr-fade .4s both}
+input,select,textarea{transition:border-color .2s,box-shadow .25s,background .2s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(220,184,104,.3)}
+.btn,.pill,.out,.tab,.role{transition:transform .2s,filter .2s,background .2s,border-color .2s,color .2s}
+.btn,.pill{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-120%);background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%)}
+.btn:active,.pill:active{transform:scale(.97)}
+
+@media (prefers-reduced-motion:no-preference){
+  .card:not(.shake){animation:sr-in-right .9s .2s cubic-bezier(.2,.7,.2,1) both,sr-glow 2.6s 1.3s 2}
+  .btn:hover:not(:disabled)::after{animation:sr-sheen .9s}
+  .btn:hover:not(:disabled),.pill:hover,.role:hover{transform:translateY(-2px)}
+  .panel,.kpi{animation:sr-rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .panel,.kpi,.pl{transition:transform .3s,border-color .25s,box-shadow .3s}
+  .panel:hover,.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.22)}
+  .tab[aria-selected="true"]{animation:sr-rise .35s both}
+  .feed li:first-child{animation:sr-in-right .5s both}
+}

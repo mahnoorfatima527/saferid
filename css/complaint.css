@@ -1,0 +1,44 @@
+/* Complaint blocks: animated night-route background (navy glow, gold route, a bus dot driving along it).
+   It is a separate layer behind the content, so it works in dark and light themes. */
+.cbox{position:relative;overflow:hidden;isolation:isolate}
+.cbox>*:not(.cbg){position:relative;z-index:1}
+.cbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.cbg i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55}
+.cbg .g1{width:62%;aspect-ratio:1;left:-14%;top:-34%;background:radial-gradient(circle,rgba(42,93,176,.75),transparent 68%)}
+.cbg .g2{width:55%;aspect-ratio:1;right:-12%;bottom:-38%;background:radial-gradient(circle,rgba(220,184,104,.5),transparent 68%)}
+.cbg svg{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.cbg .rt{fill:none;stroke:#dcb868;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 11;opacity:.75}
+.cbg .st{fill:#081a3d;stroke:#f0d98f;stroke-width:2}
+.cbg .bus{fill:#f0d98f;offset-path:path("M-20 230 C 90 250 120 140 230 150 S 360 250 450 170 S 560 70 640 90");offset-distance:12%;filter:drop-shadow(0 0 6px rgba(240,217,143,.9))}
+
+/* light theme: softer, so the text stays easy to read */
+:root[data-theme="light"] .cbg i{opacity:.4}
+:root[data-theme="light"] .cbg .g1{background:radial-gradient(circle,rgba(143,184,255,.7),transparent 68%)}
+:root[data-theme="light"] .cbg .g2{background:radial-gradient(circle,rgba(220,184,104,.6),transparent 68%)}
+:root[data-theme="light"] .cbg svg{opacity:.4}
+:root[data-theme="light"] .cbg .rt{stroke:#b8892b}
+:root[data-theme="light"] .cbg .st{fill:#fffdf8;stroke:#b8892b}
+:root[data-theme="light"] .cbg .bus{fill:#b8892b;filter:drop-shadow(0 0 5px rgba(184,137,43,.7))}
+
+@media (prefers-reduced-motion:no-preference){
+  .cbg .g1{animation:cb-float-a 16s ease-in-out infinite alternate}
+  .cbg .g2{animation:cb-float-b 19s ease-in-out infinite alternate}
+  .cbg .rt{animation:cb-dash 2.4s linear infinite}
+  .cbg .st{transform-box:fill-box;transform-origin:center;animation:cb-pulse 3.2s ease-in-out infinite}
+  .cbg .st:nth-of-type(2){animation-delay:1.4s}
+  .cbg .bus{animation:cb-run 15s linear infinite}
+}
+@keyframes cb-float-a{to{transform:translate(18%,22%) scale(1.15)}}
+@keyframes cb-float-b{to{transform:translate(-20%,-18%) scale(1.1)}}
+@keyframes cb-dash{to{stroke-dashoffset:-28}}
+@keyframes cb-pulse{50%{transform:scale(1.5);opacity:.6}}
+@keyframes cb-run{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* student: my complaints (time + Edit) */
+.mycm{margin-top:16px}
+.mycm:empty{display:none}
+.mycm li{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.mycm li.editing{display:block}
+.mycm .mt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.mycm .ed textarea{min-height:84px}
+.mycm .ea{display:flex;gap:10px;margin-top:10px}

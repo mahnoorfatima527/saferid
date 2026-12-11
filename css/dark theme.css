@@ -1,0 +1,143 @@
+/* SafeRide dark theme v3: sans-serif headings, several accent colours, sidebar unchanged. */
+
+/* ---- headings: one clean sans-serif font ---- */
+:root:not([data-theme="light"]) h1,
+:root:not([data-theme="light"]) h2,
+:root:not([data-theme="light"]) .head h1{
+  font-family:var(--f);
+  font-weight:800;
+  letter-spacing:-.025em;
+}
+:root:not([data-theme="light"]) .head{
+  background:linear-gradient(135deg,rgba(15,40,88,.7),rgba(8,26,61,.55));
+  border:1px solid rgba(148,163,200,.18);
+  border-radius:22px;
+  box-shadow:0 24px 50px -30px rgba(0,0,0,.7);
+}
+:root:not([data-theme="light"]) .head::after{display:none}
+:root:not([data-theme="light"]) .head h1{
+  font-size:clamp(34px,4.4vw,52px);
+  color:#ffffff;
+  margin:0 0 16px;
+}
+:root:not([data-theme="light"]) .head h1::after{
+  background:linear-gradient(90deg,#5eead4,#60a5fa);
+  height:3px;
+  width:72px;
+}
+/* eyebrow: plain sans text in teal, not monospace */
+:root:not([data-theme="light"]) .eyebrow{
+  font:600 14px var(--f);
+  letter-spacing:0;
+  text-transform:none;
+  color:#5eead4;
+}
+:root:not([data-theme="light"]) .eyebrow::before{background:#5eead4}
+:root:not([data-theme="light"]) .head .sub{
+  color:#c3cde3;
+  font-size:17px;
+  line-height:1.65;
+  margin:0;
+}
+
+/* ---- stat cards: each gets its own accent colour ---- */
+:root:not([data-theme="light"]) .kpi{
+  background:linear-gradient(160deg,rgba(15,40,88,.6),rgba(8,26,61,.7));
+  border:1px solid rgba(148,163,200,.16);
+  border-radius:18px;
+}
+:root:not([data-theme="light"]) .kpi:nth-child(1){border-left:3px solid #fbbf24}
+:root:not([data-theme="light"]) .kpi:nth-child(2){border-left:3px solid #5eead4}
+:root:not([data-theme="light"]) .kpi:nth-child(3){border-left:3px solid #f87171}
+:root:not([data-theme="light"]) .kpi:nth-child(4){border-left:3px solid #60a5fa}
+:root:not([data-theme="light"]) .kpi span,
+:root:not([data-theme="light"]) .kpi small{
+  font:600 13px var(--f);
+  letter-spacing:0;
+  text-transform:none;
+  color:#b9c6e2;
+}
+:root:not([data-theme="light"]) .kpi b{
+  font:800 34px var(--f);
+  color:#ffffff;
+}
+
+/* ---- cards and their titles ---- */
+:root:not([data-theme="light"]) .panel{
+  background:linear-gradient(160deg,rgba(15,40,88,.55),rgba(8,26,61,.68));
+  border:1px solid rgba(148,163,200,.16);
+  border-top:2px solid rgba(94,234,212,.5);
+  border-radius:20px;
+  box-shadow:0 22px 50px -28px rgba(0,0,0,.8);
+}
+:root:not([data-theme="light"]) .ph h2{
+  font:700 18px var(--f);
+  letter-spacing:-.01em;
+  text-transform:none;
+  color:#ffffff;
+}
+:root:not([data-theme="light"]) .ph h2::before{
+  background:#5eead4;
+  box-shadow:0 0 0 4px rgba(94,234,212,.16);
+}
+
+/* ---- buttons and table ---- */
+:root:not([data-theme="light"]) .btn:not(.ghost):not(.danger){
+  font-weight:700;
+  background:linear-gradient(135deg,#fde68a,#f59e0b);
+  color:#1c1500;
+}
+:root:not([data-theme="light"]) th{
+  font:600 12.5px var(--f);
+  letter-spacing:0;
+  text-transform:none;
+  color:#93c5fd;
+  border-bottom:1px solid rgba(148,163,200,.25);
+}
+:root:not([data-theme="light"]) td{
+  color:#e8edf8;
+  border-bottom:1px solid rgba(148,163,200,.1);
+}
+
+/* v4: stronger selectors so these rules win over older styles */
+:root:not([data-theme="light"]) .panel .ph h2{
+  font:700 18px var(--f) !important;
+  letter-spacing:-.01em !important;
+  text-transform:none !important;
+  color:#ffffff !important;
+}
+:root:not([data-theme="light"]) .panel table th,
+:root:not([data-theme="light"]) table thead th{
+  font:600 12.5px var(--f) !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+  color:#93c5fd !important;
+}
+
+/* v5: darker centre area behind the cards, so the cards stand out */
+:root:not([data-theme="light"]) main{
+  background:linear-gradient(180deg,rgba(2,6,15,.55),rgba(2,6,15,.42));
+  min-height:100svh;
+}
+
+/* v6: card titles (ALL ALERTS, BUS RECORDS) and table headers */
+:root:not([data-theme="light"]) .panel > .ph > h2{
+  font:700 20px var(--f) !important;
+  letter-spacing:-.01em !important;
+  text-transform:none !important;
+  color:#f8fafc !important;
+  gap:12px !important;
+}
+:root:not([data-theme="light"]) .panel > .ph > h2::before{
+  width:4px !important;
+  height:20px !important;
+  border-radius:4px !important;
+  background:linear-gradient(180deg,#5eead4,#2dd4bf) !important;
+  box-shadow:0 0 12px rgba(94,234,212,.5) !important;
+}
+:root:not([data-theme="light"]) .panel table th{
+  font:600 13px var(--f) !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+  color:#93c5fd !important;
+}
