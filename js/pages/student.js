@@ -1,34 +1,33 @@
 /* student dashboard */
-SRF.guard('student',function(){
-var U=SR.chrome('Student',{user:'CIT023',role:'Student / Parent'});
+SRF.guard('student',function(me){
+var U=SR.chrome('Student',{user:'student',role:'Student / Parent'}),stop=me&&me.stop!=null?+me.stop:null;
 document.getElementById('gr').textContent=SR.greet();
-document.getElementById('nm').textContent=SRF.live?String(U.user).split(' ')[0]:'Student';
-SR.watch();if(U.stop!==undefined&&U.stop!==''&&+U.stop>=0&&+U.stop<4)SR.setStop(+U.stop);
-var sel=document.getElementById('routeSel'),cb=document.getElementById('cb'),idx=Math.max(0,SR.ROUTES.findIndex(function(r){return r.id===U.busId})),map,hist=[],lastSay=0;
-SR.ROUTES.forEach(function(r,i){var o='<option value="'+i+'">'+r.bus+' · Route '+r.id+'</option>';sel.insertAdjacentHTML('beforeend',o);cb.insertAdjacentHTML('beforeend',o)});
-sel.value=idx;cb.value=idx;
-function build(){map=new SR.LiveMap(document.getElementById('map'),[idx],{mine:true,labels:true,popup:true});map.run();hist=[]}
-sel.addEventListener('change',function(){idx=+sel.value;cb.value=sel.value;build()});build();
-function steps(i){var r=SR.ROUTES[i],F=SR.FR,M=SR.MINE;return [['Left the depot',.02],['Passed '+r.stops[1],F[1]],['Passed '+r.stops[2],F[2]],['Near your stop, '+r.stops[M],F[M]-.08],['Arrived at your stop',F[M]],['Reached college',F[4]]]}
-SR.tick(function(){
-  var t=Date.now(),s=SR.state(idx,t),r=SR.ROUTES[idx];
-  document.getElementById('busn').textContent=r.bus;
-  document.getElementById('elbl').textContent=s.offline&&SRF.live?'Bus is not sharing its location right now':s.toStop?'Arriving at your stop':(s.toCollege?'Reaching college':'Next trip begins soon');
-  var m=Math.max(0,Math.round(s.eta));SR.tween(document.getElementById('emin'),m,0);
-  SR.tween(document.getElementById('edist'),Math.max(0,s.rem),1,' km');
-  var sp=document.getElementById('espd');SR.tween(sp,s.speed,0,' km/h');sp.className=s.over?'warn':'';
-  document.getElementById('erte').textContent=r.id;document.getElementById('enext').textContent=s.next;
-  document.getElementById('rg').style.strokeDashoffset=(477.5*(1-s.p)).toFixed(1);
-  hist.push(s.speed);if(hist.length>40)hist.shift();SR.spark(document.getElementById('spk'),hist,SR.LIMIT);
-  var st=steps(idx),cur=-1,h='';st.forEach(function(x,k){if(s.p<x[1]&&cur<0)cur=k});
-  st.forEach(function(x,k){h+='<li class="'+(s.p>=x[1]?'done':(k===cur?'cur':''))+'">'+x[0]+'</li>'});
-  document.getElementById('tl').innerHTML=h;
-  if(t-lastSay>30000){lastSay=t;document.getElementById('live').textContent=s.offline&&SRF.live?r.bus+' is not sharing its location right now.':r.bus+' will reach '+(s.toStop?'your stop':'the college')+' in about '+m+' minutes.'}
-},1000);
-document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('ct');
+document.getElementById('nm').textContent=String((me&&me.name)||U.user).split(' ')[0];
+document.getElementById('mystop').textContent=stop==null?'your stop is not set yet':'your stop: '+GTG.stopLabel(stop);
+GTG.map(document.getElementById('map'),stop);
+var cb=document.getElementById('cb'),hist=[],lastSay=0;
+cb.innerHTML=GTG.STOPS.map(function(n,i){return '<label><input type="radio" name="cbus" value="'+i+'"'+(i===stop?' checked':'')+'> '+SR.esc(GTG.complaintLabel(i))+'</label>'}).join('');
+function set(id,v){document.getElementById(id).textContent=v}
+GTG.watch(function(d){
+  var eta=d.me?d.me.eta:null,passed=stop!=null&&d.order.indexOf(stop)<=d.reached;
+  set('busn',GTG.NAME);
+  set('emin',eta==null?'--':eta);
+  set('elbl',stop==null?'Ask the transport office to set your stop':!d.fresh?'Bus is not sharing its location right now':!d.window?'Arrival times show during the morning and evening trips':passed?'The bus has reached your stop':eta==null?'Arrival time not available yet':'Arriving at your stop');
+  var dist=null,s=stop!=null&&d.stops[stop];
+  if(d.fresh&&s&&s.lat!=null){var r=Math.PI/180,x=(s.lng-d.lng)*r*Math.cos((s.lat+d.lat)*r/2),y=(s.lat-d.lat)*r;dist=Math.hypot(x,y)*6371}
+  set('edist',dist==null?'--':dist.toFixed(1)+' km');
+  var sp=document.getElementById('espd');sp.textContent=d.fresh?Math.round(d.speed)+' km/h':'--';sp.className=d.speed>SR.LIMIT?'warn':'';
+  set('erte',stop==null?'--':'R'+(stop+1));set('enext',GTG.next(d));
+  document.getElementById('rg').style.strokeDashoffset=(477.5*(1-Math.max(0,d.reached+1)/GTG.STOPS.length)).toFixed(1);
+  hist.push(d.speed);if(hist.length>14)hist.shift();SR.spark(document.getElementById('spk'),hist,SR.LIMIT);
+  SR.status(document.getElementById('schip'),!d.moving,'GTG70 is on route','GTG70 is stopped');
+  document.getElementById('tl').innerHTML=GTG.progress(d).map(function(x){return '<li class="'+(x.done?'done':(x.cur?'cur':''))+'">'+SR.esc(x.name)+(x.i===stop?' <b>(your stop)</b>':'')+'</li>'}).join('');
+  var t=Date.now();if(t-lastSay>30000){lastSay=t;set('live','GTG70 is '+(d.moving?'on route':'stopped')+(eta!=null?'. It will reach your stop in about '+eta+' minutes.':'.'))}
+});
+document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('ct'),r=cb.querySelector('input:checked');
+  if(!r){SR.toast('Please choose the route your complaint is about.',true);return}
   if(!t.value.trim()){SR.toast('Please describe your complaint before submitting.',true);t.focus();return}
-  SRF.add('complaints',{who:U.user||'CIT023',bus:SR.ROUTES[+cb.value].bus,text:t.value.trim()}).then(function(){loadMine()});
-  t.value='';SR.toast('Thank you. Your complaint has been submitted to the admin staff.')});
+  SRF.add('complaints',{bus:GTG.complaintLabel(+r.value),text:t.value.trim()}).then(function(){t.value='';SR.toast('Thank you. Your complaint has been submitted to the admin staff.');loadMine()},function(){SR.toast('Could not send your complaint. Please try again.',true)})});
 
 /* my complaints: shows the time sent, and an Edit button that is only there for the first 10 minutes */
 var MINE=[],editing=null,WIN=600000,box=document.getElementById('mycm');

@@ -31,8 +31,8 @@
 
   /* banner */
   function show(a) {
-    var title = a.type === 'sos' ? 'SOS ALERT' : a.type === 'call' ? 'CALL REQUEST' : 'OVER-SPEED';
-    var text = a.type === 'sos' ? (a.who || 'A passenger') + (a.bus ? ' on ' + a.bus : '') + ' needs help.'
+    var title = a.type === 'eta' ? 'ALERT!!!' : a.type === 'sos' ? 'SOS ALERT' : a.type === 'call' ? 'CALL REQUEST' : 'OVER-SPEED';
+    var text = a.type === 'eta' ? (a.minutes != null ? 'Bus will be at your stop in ' + a.minutes + ' minute' + (a.minutes === 1 ? '' : 's') : 'Bus will be at your stop shortly') + ' (' + a.who + ').' : a.type === 'sos' ? (a.who || 'A passenger') + (a.bus ? ' on ' + a.bus : '') + ' needs help.'
       : a.type === 'call' ? (a.who || 'A driver') + (a.bus ? ' on ' + a.bus : '') + ' asks for a call back.'
       : (a.bus || 'A bus') + ' is over-speeding' + (a.speed != null ? ' at ' + Math.round(a.speed) + ' km/h' : '') + '.';
     if (!banner) {

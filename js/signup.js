@@ -4,6 +4,7 @@
     $('stu').hidden=r!=='student';$('stf').hidden=r==='student';$('idl').textContent='Driver / instructor ID'}
   document.querySelectorAll('.role').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.role)})});
   pick('student');
+  $('routes').innerHTML=GTG.STOPS.map(function(n,i){return '<label><input type="radio" name="stop" value="'+i+'"> R'+(i+1)+' · '+GTG.esc(n)+'</label>'}).join('');
   $('ph').addEventListener('input',function(){var d=this.value.replace(/\D/g,'');if(d.indexOf('92')===0&&d.length>10)d=d.slice(2);if(d[0]==='0')d=d.slice(1);this.value=d.slice(0,10)});
   $('fn').addEventListener('input',function(){this.value=this.value.replace(/[^A-Za-z ]/g,'')});
   function say(t,ok){m.className='msg '+(ok?'ok':'err');m.textContent=t}
@@ -50,9 +51,16 @@ function readPhoto(){return Promise.resolve(PHOTO)}
     var x=role==='student'?['dept','roll']:['sid','trade','scale'];
     for(var k=0;k<x.length;k++)if(!v(x[k]))return say('Please fill in all the fields for your status.');
     if(role==='student'&&!/^\d{2}-[A-Za-z]-\d{2}$/.test(v('roll')))return say('Roll number must look like 24-C-04 (year, letter, number).');
+    var st=document.querySelector('input[name="stop"]:checked');
+    if(role==='student'){
+      if(!$('busd').value)return say('Please select your bus.');
+      if(!st)return say('Please choose your route / stop.');
+      if(!/^[A-Za-z0-9][A-Za-z0-9\/-]{2,29}$/.test(v('challan')))return say('Please enter the challan ID of your paid transport fee.');
+    }
     if(!SRF.live&&!SRF.demo)return say('The server is not connected.');
     var d={name:v('n'),father:v('fn'),cnic:v('cnic').replace(/\D/g,''),phone:'+92'+$('ph').value,email:v('em'),role:role,status:'pending',createdAt:Date.now()};
     x.forEach(function(id){d[id]=v(id)});
+    if(role==='student'){d.bus=$('busd').value;d.stop=+st.value;d.challan=v('challan')}
     if(!SRF.live){ /* demo: keep the request in this browser so the admin page can show it */
       var rq=[];try{rq=JSON.parse(localStorage.getItem('sr_requests')||'[]')}catch(e){}
       if(rq.some(function(r){return r.email===d.email&&r.status!=='declined'}))return say('A request with this email is already waiting for approval.');
@@ -60,6 +68,6 @@ function readPhoto(){return Promise.resolve(PHOTO)}
       return done()}
     var btn=$('go');btn.disabled=true;btn.classList.add('busy');
     readPhoto().then(function(ph){if(ph)d.photo=ph;return SRF.signup(d)}).then(function(){done()})
-      .catch(function(e){say(e&&e.error==='roll_used'?'This roll number is already used. Please check it and try again.':e&&e.error==='roll_format'?'Roll number must look like 24-C-04 (year, letter, number).':e&&e.error==='photo'?'Your photo is too large. Please choose a smaller picture (under 75 KB after resizing).':e&&e.error==='email_taken'?'This email is already used by another account.':e&&e.error==='has_account'?'This CNIC already has an account.':e&&e.error==='duplicate'?'A request with this email or CNIC is already waiting for approval.':'The request could not be sent. Please check your connection and try again.')})
+      .catch(function(e){say(e&&e.error==='challan_used'?'This challan ID has already been used. Please check it.':e&&e.error==='challan'?'Please check the challan ID.':e&&e.error==='stop'?'Please select your bus and stop.':e&&e.error==='roll_used'?'This roll number is already used. Please check it and try again.':e&&e.error==='roll_format'?'Roll number must look like 24-C-04 (year, letter, number).':e&&e.error==='photo'?'Your photo is too large. Please choose a smaller picture (under 75 KB after resizing).':e&&e.error==='email_taken'?'This email is already used by another account.':e&&e.error==='has_account'?'This CNIC already has an account.':e&&e.error==='duplicate'?'A request with this email or CNIC is already waiting for approval.':'The request could not be sent. Please check your connection and try again.')})
       .then(function(){btn.disabled=false;btn.classList.remove('busy')})});
 })();

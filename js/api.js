@@ -60,7 +60,8 @@
   var LIST = {
     alerts: function () { return '/api/alerts'; },
     busLog: function () { return '/api/buslog'; },
-    complaints: function () { return isAdmin() ? '/api/complaints' : '/api/complaints/mine'; }
+    complaints: function () { return isAdmin() ? '/api/complaints' : '/api/complaints/mine'; },
+    myComplaints: function () { return '/api/complaints/mine'; }   /* the student's own complaints and the office replies */
   };
 
   var SRF = {
@@ -110,6 +111,9 @@
     /* ---------- live buses ---------- */
     watchBuses: function (cb) { return poll('/api/live', cb, 3000); },
     sendLocation: function (d) { return req('POST', '/api/location', d); },
+    trip: function (action) { return req('POST', '/api/trip', { action: action }); },
+    setStop: function (n, lat, lng) { return req('PUT', '/api/stops/' + n, { lat: lat, lng: lng }); },
+    myAlerts: function (cb) { return poll('/api/my-alerts', cb, 8000); },
 
     /* ---------- alerts, complaints, bus records ---------- */
     list: function (coll, cb) {

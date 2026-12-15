@@ -287,6 +287,18 @@ app.patch('/api/users/:id', admin, h(async (req, res) => {
 
 /* ---- live bus positions + record (GPS history) ---- */
 const lastLog = {};
+/* ETA per stop: straight-line distance from the bus to each stop with coordinates, at the bus's speed (at least 20 km/h). Saved in eta_estimates. */
+function hav(a, b, c, d) { const R = 6371, t = Math.PI / 180, dLat = (c - a) * t, dLng = (d - b) * t;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a * t) * Math.cos(c * t) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
+async function updateEta(busId, lat, lng, sp) {
+  const [stops] = await db.query('SELECT s.id, s.lat, s.lng FROM route_stops s JOIN buses b ON b.route_id=s.route_id WHERE b.id=? AND s.lat IS NOT NULL AND s.lng IS NOT NULL', [busId]);
+  const v = Math.max(sp, 20);
+  for (const st of stops) {
+    const km = hav(lat, lng, +st.lat, +st.lng), eta = Math.round(km / v * 60);
+    await db.query('INSERT INTO eta_estimates (bus_id,stop_id,distance_km,avg_speed_kmh,eta_minutes) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE distance_km=VALUES(distance_km),avg_speed_kmh=VALUES(avg_speed_kmh),eta_minutes=VALUES(eta_minutes),calculated_at=CURRENT_TIMESTAMP',
+      [busId, st.id, km.toFixed(2), v.toFixed(1), eta]);
+  }
+}
 app.post('/api/location', auth(['driver']), h(async (req, res) => {
   const [[bus]] = await db.query('SELECT id FROM buses WHERE driver_id=?', [req.user.id]);
   if (!bus) return res.status(403).json({ error: 'no bus assigned' });
@@ -295,8 +307,34 @@ app.post('/api/location', auth(['driver']), h(async (req, res) => {
   const lat = +b.lat, lng = +b.lng, sp = Math.max(0, Math.min(200, +b.speed || 0));
   if (!(lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180)) return res.status(400).json({});
   await db.query('UPDATE buses SET lat=?,lng=?,speed_kmh=?,heading=?,on_trip=1,last_seen=?,driver_name=? WHERE id=?', [lat, lng, sp, Math.round(+b.heading || 0) % 360, now, req.user.name, bus.id]);
-  if (now - (lastLog[bus.id] || 0) >= 30000) { lastLog[bus.id] = now; await db.query('INSERT INTO gps_locations (bus_id,lat,lng,speed_kmh,heading) VALUES (?,?,?,?,?)', [bus.id, lat, lng, sp, Math.round(+b.heading || 0) % 360]); }
+  if (now - (lastLog[bus.id] || 0) >= 30000) { lastLog[bus.id] = now; await db.query('INSERT INTO gps_locations (bus_id,lat,lng,speed_kmh,heading) VALUES (?,?,?,?,?)', [bus.id, lat, lng, sp, Math.round(+b.heading || 0) % 360]); try { await updateEta(bus.id, lat, lng, sp); } catch (e) { console.error('eta', e.message); } }
   res.json({ ok: 1 });
+}));
+/* ---- student route and stop choice: saved in student_route_changes and on the student's row ---- */
+app.post('/api/student/route', auth(['student']), h(async (req, res) => {
+  const [[rt]] = await db.query('SELECT id FROM routes WHERE code=?', [String(req.body.route || '')]);
+  if (!rt) return res.status(400).json({ error: 'unknown route' });
+  const [[st]] = await db.query('SELECT id, route_id FROM students WHERE user_id=?', [req.user.id]);
+  if (!st) return res.status(403).json({ error: 'not a student' });
+  const [[bus]] = await db.query('SELECT id FROM buses WHERE route_id=? LIMIT 1', [rt.id]);
+  let stopId = null;
+  if (req.body.stop != null && +req.body.stop >= 0) {
+    const [[sp]] = await db.query('SELECT id FROM route_stops WHERE route_id=? AND stop_order=?', [rt.id, +req.body.stop + 1]);
+    stopId = sp ? sp.id : null;
+  }
+  await db.query('INSERT INTO student_route_changes (student_id,old_route_id,new_route_id,new_stop_id) VALUES (?,?,?,?)', [st.id, st.route_id, rt.id, stopId]);
+  await db.query('UPDATE students SET route_id=?, bus_id=?, stop_id=? WHERE id=?', [rt.id, bus ? bus.id : null, stopId, st.id]);
+  res.json({ ok: 1 });
+}));
+/* ---- fleet: every bus with its driver, conductor, colour and assigned stops (shown on admin, student and driver pages) ---- */
+app.get('/api/fleet', anyone, h(async (req, res) => {
+  const [b] = await db.query(`SELECT b.id,b.bus_number number,b.colour,r.id rid,r.code route,r.start_pt startPt,r.end_pt endPt,
+    b.driver_name driver,b.driver_phone driverPhone,b.conductor_name conductor,b.conductor_phone conductorPhone,b.availability
+    FROM buses b JOIN routes r ON r.id=b.route_id ORDER BY b.id`);
+  const [st] = await db.query('SELECT route_id,stop_name FROM route_stops ORDER BY route_id,stop_order');
+  res.json(b.map(x => ({ number: x.number, colour: x.colour || '', route: x.route, startPt: x.startPt || '', endPt: x.endPt || '',
+    driver: x.driver || '', driverPhone: x.driverPhone || '', conductor: x.conductor || '', conductorPhone: x.conductorPhone || '', available: x.availability !== 'unavailable',
+    stops: st.filter(s => s.route_id === x.rid).map(s => s.stop_name) })));
 }));
 app.get('/api/live', anyone, h(async (req, res) => {
   const [r] = await db.query('SELECT r.code,b.lat,b.lng,b.speed_kmh speed,b.heading,b.last_seen at,b.on_trip on_,b.driver_name driver FROM buses b JOIN routes r ON r.id=b.route_id WHERE b.lat IS NOT NULL');

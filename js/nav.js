@@ -15,7 +15,7 @@
   var ic=function(n){return '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>'};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var HOME={student:'student.html',admin:'admin.html',driver:'driver.html'};
-  var NAV={student:[['map','Live map','map'],['my-bus','My bus','bus'],['alerts','Alerts','bell'],['complaints','Complaint','msg'],['profile','Profile','user']],
+  var NAV={student:[['map','Live map','map'],['my-bus','My Bus and Route','bus'],['alerts','Alerts','bell'],['complaints','Complaint','msg'],['profile','Profile','user']],
     admin:[['overview','Overview','grid'],['fleet','Fleet map','map'],['alerts','Alerts','bell'],['approvals','Requests','check'],['students','Students','user'],['buses','Buses and crew','bus'],['complaints','Complaints','msg'],['settings','Settings','sliders']]};
   var items=NAV[role],brand=$('.top .brand');
   if(brand)brand.setAttribute('href',HOME[role]);   /* the logo always returns to the user's home */
@@ -26,28 +26,36 @@
   function panel(v,html){var s=document.createElement('section');s.className='panel';s.setAttribute('data-v',v);s.innerHTML=html;return s}
   if(role==='student'){
     tag($('.o1'),'map');tag($('.eta'),'map');tag($('.sos'),'map');tag($('.o3'),'my-bus');tag($('.o5'),'complaints');
-    var host=$('.grid aside')||$('.grid'),nm=U.user||'Student';
-    host.appendChild(panel('my-bus','<h2>Driver and conductor</h2><p id="drvT" class="sample">Choose your bus on the Live map page.</p><button class="btn ghost sm" type="button" id="toMap">View on map</button>'));
-    host.appendChild(panel('alerts','<h2>Your alerts</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px">'+['All','SOS','Speed','Delay','Route'].map(function(c,i){return '<button type="button" class="fc'+(i?'':' on')+'">'+c+'</button>'}).join('')+'</div><p class="sample">All quiet. No alerts for your bus.</p>'));
-    var profHtml=function(){var demo=!(window.SRF&&SRF.live),pf=demo?[['Full name',nm],["Father's name",'Sample Father'],['Email','student@example.com'],['Registered mobile','+92 3XX XXXXXXX'],['Department','CIT'],['Roll number','CIT023']]:[['Full name',nm],["Father's name",U.father],['Email',U.email],['Registered mobile',U.phone],['Department',U.dept],['Roll number',U.roll]];return (U.photo&&/^data:image\/(jpeg|png);base64,/.test(U.photo)?'<div class="av has"><img src="'+U.photo+'" alt="Your photo"></div>':'<div class="av">'+esc(nm.charAt(0).toUpperCase())+'</div>')+'<h2>'+esc(nm)+'</h2><p><span class="pill ok">Approved</span></p>'+pf.map(function(r){return '<div class="kv"><span>'+r[0]+'</span><b>'+esc(r[1]||'Not provided')+'</b></div>'}).join('')+'<p style="margin-top:16px"><button class="btn ghost" type="button" id="pOut">Log out</button></p>';};
-    var profPanel=panel('profile',profHtml());host.appendChild(profPanel);
-    /* the server's answer about the person arrives after this page is built: repaint the profile when it does */
-    window.addEventListener('sr-user',function(){try{U=JSON.parse(sessionStorage.getItem('sr_user')||'{}')}catch(e){}nm=U.user||'Student';profPanel.innerHTML=profHtml();var po=profPanel.querySelector('#pOut');if(po)po.onclick=function(){$('#out').click()}});
-    var opt=function(f){return SR.ROUTES.map(function(r,i){return '<option value="'+i+'">'+f(r)+'</option>'}).join('')};
-    host.insertBefore(panel('my-bus','<h2>Choose your bus and route</h2><div class="f"><div><label for="busSel">Bus</label><select id="busSel">'+opt(function(r){return esc(r.bus)})+'</select></div><div><label for="rtSel">Route</label><select id="rtSel">'+opt(function(r){return esc(r.id)+' · '+esc(r.stops[0])+' to '+esc(r.stops[r.stops.length-1])})+'</select></div></div><p class="sample">Your choice is remembered and used on the Live map.</p>'),host.firstChild);
-    var setPick=function(i,fromMain){$('#busSel').value=i;$('#rtSel').value=i;try{localStorage.setItem('sr_pick',i)}catch(e){}var s=$('#routeSel');if(s&&!fromMain&&s.value!=i){s.value=i;s.dispatchEvent(new Event('change',{bubbles:true}))}};
-    $('#busSel').onchange=function(){setPick(this.value)};$('#rtSel').onchange=function(){setPick(this.value)};
-    var t0=setInterval(function(){var s=$('#routeSel');if(!s||!s.options.length)return;clearInterval(t0);var sv;try{sv=localStorage.getItem('sr_pick')}catch(e){}
-      if(sv!=null&&SR.ROUTES[+sv])setPick(sv);else setPick(s.value,true);s.addEventListener('change',function(){setPick(s.value,true)})},300);
-    $('#toMap').onclick=function(){location.hash='map'};$('#pOut').onclick=function(){$('#out').click()};
-    $$('.fc').forEach(function(b){b.onclick=function(){$$('.fc').forEach(function(x){x.classList.toggle('on',x===b)})}});
-    setInterval(function(){var s=$('#routeSel'),r=window.SR&&SR.ROUTES&&s&&SR.ROUTES[+s.value];if(r)$('#drvT').innerHTML='<b>'+esc(r.bus)+' · Route '+esc(r.id)+'</b><br>Driver: '+esc(r.driver)+(r.phone?'<br>Phone: '+esc(r.phone):'')},1500);
+    var host=$('.grid aside')||$('.grid');
+    var nm=U.user||'Student',ME=null,LV=null;
+    var myP=panel('my-bus','<h2>My Bus and Route</h2><div id="myBus"><p class="sample">Loading...</p></div>');
+    host.insertBefore(myP,host.firstChild);
+    var drv=panel('my-bus','<h2>Driver and conductor</h2><div id="drvT"></div><button class="btn ghost sm" type="button" id="toMap" style="margin-top:14px">View on map</button>');
+    host.appendChild(drv);
+    var alP=panel('alerts','<h2>Your alerts</h2><p class="sample">Arrival alerts are sent only on the morning trip (after 6:00 AM) and the evening trip (after 1:45 PM).</p><ul class="feed" id="myAl"></ul>');
+    host.appendChild(alP);
+    var kv=function(k,v){return '<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>'};
+    var profHtml=function(){var u=ME||{},pf=[['Full name',u.name||nm],["Father's name",u.father],['Email',u.email],['Registered mobile',u.phone],['Department',u.dept],['Roll number',u.roll],['Bus',GTG.NAME],['Stop',GTG.stopLabel(u.stop)]];return (u.photo&&/^data:image\/(jpeg|png);base64,/.test(u.photo)?'<div class="av has"><img src="'+u.photo+'" alt="Your photo"></div>':'<div class="av">'+esc(String(u.name||nm).charAt(0).toUpperCase())+'</div>')+'<h2>'+esc(u.name||nm)+'</h2><p><span class="pill ok">Approved</span></p>'+pf.map(function(r){return kv(r[0],esc(r[1]||'Not provided'))}).join('')+'<p style="margin-top:16px"><button class="btn ghost" type="button" id="pOut">Log out</button></p>'};
+    var profPanel=panel('profile','');host.appendChild(profPanel);
+    var tel=function(p){return p?'<a href="tel:'+esc(p)+'">'+esc(p)+'</a>':'&mdash;'};
+    var paint=function(){
+      var stop=ME&&ME.stop!=null?+ME.stop:null,b=LV&&LV.bus||{driver:'Atif Nawaz',driverPhone:'',conductor:'Syed Abdullah',conductorPhone:'03244567156'};
+      $('#myBus').innerHTML=kv('Bus',GTG.NAME)+kv('Your route / stop',esc(stop==null?'Not set. Please contact the transport office.':GTG.stopLabel(stop)));
+      $('#drvT').innerHTML=kv('Bus route',esc('GTG70: '+GTG.STOPS[0]+' to '+GTG.STOPS[GTG.STOPS.length-1]))+kv('Your stop',esc(GTG.stopLabel(stop)))+kv('Driver',esc(b.driver))+kv('Driver phone',tel(b.driverPhone))+kv('Conductor',esc(b.conductor))+kv('Conductor phone',tel(b.conductorPhone));
+      profPanel.innerHTML=profHtml();profPanel.querySelector('#pOut').onclick=function(){$('#out').click()}};
+    paint();
+    if(window.SRF&&SRF.live){
+      SRF.me().then(function(u){ME=u;paint()},function(){});
+      var sig='';GTG.watch(function(d){var k=JSON.stringify(d.bus);LV=d;if(k!==sig){sig=k;paint()}});
+      SRF.myAlerts(function(a){$('#myAl').innerHTML=a.map(function(x){return '<li><span class="ic spd">!</span><div><b>ALERT!!!</b><span>Bus will be at your stop'+(x.minutes!=null?' in '+x.minutes+' minute'+(x.minutes===1?'':'s'):' shortly')+' ('+esc(x.stop)+')</span></div><time>'+SR.ago(x.at)+'</time></li>'}).join('')||'<li><div><span>No alerts yet.</span></div></li>'});
+    }
+    $('#toMap').onclick=function(){location.hash='map'};
   }else{
     var mp=$('#map').closest('.panel'),fp=$('#feed1').closest('.panel');
     tag($('.kpis'),'overview');tag($('#p-ov'),'overview fleet');tag(fp,'overview');
     $$('#p-ov .panel').forEach(function(p){if(p!==fp)tag(p,'overview fleet')});
     tag(mp,'fleet');
-    tag($('#p-rq'),'approvals');tag($('#p-st'),'students');tag($('#p-bu'),'buses');tag($('#p-al'),'alerts');tag($('#p-cm'),'complaints');
+    tag($('#p-bl'),'fleet settings');tag($('#p-rq'),'approvals');tag($('#p-st'),'students');tag($('#p-bu'),'buses');tag($('#p-al'),'alerts');tag($('#p-cm'),'complaints');
     var sv={};try{sv=JSON.parse(localStorage.getItem('sr_rules')||'{}')}catch(e){}
     var set=panel('settings','<h2>Alert rules</h2><p class="sample">Preview: these values are saved in this browser and are not yet connected to the live alert engine.</p><div class="srow"><label for="spd">Speed limit</label><span><input id="spd" type="range" min="10" max="120" value="'+(sv.spd||45)+'"> <b id="spv">'+(sv.spd||45)+'</b> km/h</span></div>'+[['r1','Over-speed alert'],['r2','Delay alert (after 5 min)'],['r3','Route deviation'],['r4','Long stop (after 8 min)']].map(function(r){return '<div class="srow"><label for="'+r[0]+'">'+r[1]+'</label><input class="sw" id="'+r[0]+'" type="checkbox"'+(sv[r[0]]===false?'':' checked')+'></div>'}).join('')+'<p style="margin-top:16px"><button class="btn" type="button" id="saveS">Save settings</button></p>');
     $('main .wrap').appendChild(set);
