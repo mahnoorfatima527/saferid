@@ -1,0 +1,21 @@
+# sudo cp deploy/systemd/saferide-api.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now saferide-api
+[Unit]
+Description=SafeRide API server
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=saferide
+WorkingDirectory=/opt/saferide/server
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

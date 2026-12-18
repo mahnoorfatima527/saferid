@@ -1,0 +1,58 @@
+/* SafeRide responsive layer: loaded last on every page.
+   Desktop is unchanged. These rules only act on smaller screens:
+   - card rows (KPIs, stats, team, features, pillars) become side-by-side strips you can swipe on phones
+   - tables scroll sideways inside their box, instead of pushing the page wider than the screen
+   - the page never scrolls sideways by itself */
+
+/* 1. nothing wider than the screen */
+img,svg,video,canvas{max-width:100%}
+dialog{max-width:calc(100vw - 24px)}
+.grid>*,.kpis>*,.stats>*,.tabs>*{min-width:0}
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{min-width:520px}
+.map,.live-map,#map{max-width:100%}
+
+/* 2. tablets and small laptops */
+@media (max-width:980px){
+  .wrap{padding-inline:20px}
+  .top .wrap{gap:10px}
+}
+
+/* 3. phones */
+@media (max-width:640px){
+  .wrap{padding-inline:16px}
+  .head h1{font-size:clamp(22px,7vw,30px)}
+  .head .sub{font-size:14.5px}
+  .panel{padding:16px}
+  .top .brand small{display:none}
+  .navr{gap:6px}
+  .btn{white-space:normal;max-width:100%}
+  /* tab rows scroll sideways instead of wrapping into many lines */
+  .tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs .tab{flex:0 0 auto;white-space:nowrap}
+}
+
+/* 4. small phones: card rows become swipeable strips, side by side */
+@media (max-width:560px){
+  .kpis,.stats,.team,.feat,.pillars{
+    display:flex!important;grid-template-columns:none!important;
+    overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;
+    gap:12px;padding:2px 2px 12px;margin-inline:-2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .kpis::-webkit-scrollbar,.stats::-webkit-scrollbar,.team::-webkit-scrollbar,
+  .feat::-webkit-scrollbar,.pillars::-webkit-scrollbar{display:none}
+  .kpis>*,.stats>*,.team>*,.feat>*,.pillars>*{
+    flex:0 0 78%;scroll-snap-align:start;margin:0;
+  }
+  .kpi b{font-size:26px}
+  .top .navr .pill{padding:7px 12px;font-size:13px}
+}
+
+/* 5. very small phones */
+@media (max-width:380px){
+  .wrap{padding-inline:12px}
+  .kpis>*,.stats>*,.team>*,.feat>*,.pillars>*{flex-basis:86%}
+  .head h1{font-size:22px}
+}

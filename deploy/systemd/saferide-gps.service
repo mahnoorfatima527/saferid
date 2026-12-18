@@ -1,0 +1,21 @@
+# sudo cp deploy/systemd/saferide-gps.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now saferide-gps
+[Unit]
+Description=SafeRide GPS tracker TCP service (GT06)
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=saferide
+WorkingDirectory=/opt/saferide/server
+ExecStart=/usr/bin/node tcp/gps-tcp-server.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

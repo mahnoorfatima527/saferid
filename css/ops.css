@@ -1,0 +1,114 @@
+/* Operations UI: emergency overlay and alarm, alert states, trips, SOS dialog, assignment requests, notification inbox.
+   Uses the existing SafeRide variables (dashboard.css) so both themes keep working. */
+
+/* ---- manual SOS: full-screen, highest priority ---- */
+.sos-overlay{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(120,8,18,.86);animation:sosflash 1s steps(2,end) infinite}
+.sos-overlay[hidden]{display:none}
+@keyframes sosflash{0%{background:rgba(150,10,24,.9)}50%{background:rgba(90,4,12,.92)}}
+@media (prefers-reduced-motion:reduce){.sos-overlay{animation:none}}
+.sos-box{width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#2a0508;border-radius:18px;padding:24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);border:4px solid #d62f3f}
+.sos-tag{margin:0;font:800 13px/1 var(--f,system-ui);letter-spacing:.3em;color:#d62f3f}
+.sos-box h2{margin:8px 0 14px;font:800 28px/1.15 var(--f,system-ui);color:#7a0d16}
+.sos-item{border:2px solid #f3b8bf;border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff5f6}
+.sos-item h3{margin:0 0 6px;font:800 19px var(--f,system-ui);color:#7a0d16}
+.sos-item dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0 12px;font-size:15px}
+.sos-item dt{color:#8a3b44;font-weight:600}
+.sos-item dd{margin:0;font-weight:700;word-break:break-word}
+.sos-item a{color:#a3121f;font-weight:800}
+.sos-item .acts{display:flex;gap:10px;flex-wrap:wrap}
+.sos-item .btn{min-height:48px;font-size:16px}
+.sos-item .sos-call{background:#fff!important;color:#7a0d16!important;border:2px solid #d62f3f!important;text-decoration:none;display:inline-flex;align-items:center}
+.sos-ack{background:linear-gradient(135deg,#ff8a8a,#d62f3f)!important;color:#fff!important;border:0!important}
+.sos-snd{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#fff1c2;color:#5c3d00;font-weight:600}
+/* acknowledged but unresolved: stays visible on every tab */
+.sos-bar{position:fixed;left:0;right:0;top:0;z-index:2147483500;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+  padding:10px 14px;background:#b42332;color:#fff;font:700 14px/1.35 var(--f,system-ui);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.sos-bar[hidden]{display:none}
+.sos-bar button{border:0;border-radius:8px;padding:8px 12px;font:700 13px var(--f,system-ui);background:#fff;color:#b42332;cursor:pointer}
+.arm-sound{position:fixed;left:12px;bottom:56px;z-index:2147483400;padding:10px 14px;border-radius:12px;border:2px solid #d62f3f;
+  background:#fff;color:#a3121f;font:800 13px var(--f,system-ui);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.arm-sound[hidden]{display:none}
+
+/* ---- alerts centre ---- */
+.feed li.em{border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.08)}
+.feed li.em.done{border-color:var(--hair);background:var(--sub)}
+.feed li .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+.feed li .meta{display:block;font-size:12px;color:var(--dim);margin-top:3px}
+.kind{display:inline-block;font:700 10px var(--mono,monospace);letter-spacing:.1em;padding:2px 7px;border-radius:6px;margin-right:6px;vertical-align:middle}
+.kind.sos{background:#d62f3f;color:#fff}
+.kind.auto{background:rgba(143,184,255,.18);color:#8fb8ff;border:1px solid rgba(143,184,255,.4)}
+.pill.ack{color:#fcd34d;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.1)}
+.pill.rec{color:#7be0b4;border-color:rgba(123,224,180,.45);background:rgba(123,224,180,.08)}
+.fresh{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px}
+.fresh::before{content:"";width:8px;height:8px;border-radius:50%;background:#6b7a90}
+.fresh.live::before{background:#3ddc97;box-shadow:0 0 0 3px rgba(61,220,151,.18)}
+.fresh.stale::before{background:#ffb84d}
+.fresh.unavailable::before,.fresh.hidden::before{background:#ff6b6b}
+
+/* ---- forms inside dialogs ---- */
+dialog .fld{display:block;margin:10px 0}
+dialog .fld>span{display:block;font:600 12.5px var(--f);margin-bottom:6px;color:var(--mist,#b9c6e2)}
+dialog .fld select,dialog .fld input,dialog .fld textarea{width:100%;box-sizing:border-box}
+dialog .stops-tbl input{width:110px}
+
+/* ---- driver: trip + SOS ---- */
+.trip-panel .trip-state{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.trip-panel .trip-state b{font-size:18px}
+.trip-panel .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.trip-panel .row>*{flex:1 1 180px}
+.trip-panel .btn{min-height:50px;font-size:16px}
+.trip-panel .start{background:linear-gradient(135deg,#7be0b4,#2f9e6e)!important;color:#05210f!important}
+.trip-panel .end{background:linear-gradient(135deg,#ffd38a,#f59e0b)!important;color:#2a1700!important}
+.trip-panel select,.trip-panel input{min-height:44px;width:100%;box-sizing:border-box}
+.sosb.big{width:100%;min-height:120px;font-size:34px;letter-spacing:.08em}
+.sos-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.sos-types label{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--hair2,rgba(148,163,200,.3));cursor:pointer;font-weight:600}
+.sos-types input{accent-color:#d62f3f}
+.sos-status{margin-top:10px;font-weight:700}
+.sos-status.ok{color:var(--ok)}
+.sos-status.bad{color:var(--crit)}
+.perm-help{font-size:13px;line-height:1.5;margin:8px 0 0;color:var(--dim)}
+
+/* ---- student: assignment + trip gate ---- */
+.assign{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:8px 0 12px}
+.assign>div{padding:10px 12px;border-radius:12px;background:var(--sub);border:1px solid var(--hair)}
+.assign span{display:block;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.assign b{font-size:15px}
+.trip-gate{padding:14px 16px;border-radius:14px;border:1px dashed var(--hair2,rgba(148,163,200,.35));background:var(--sub);font-weight:700;margin-bottom:12px}
+.trip-gate.on{border-style:solid;border-color:rgba(61,220,151,.45)}
+
+/* ---- notification inbox (all dashboards) ---- */
+.inbox-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--hair2,rgba(148,163,200,.3));background:transparent;color:inherit;cursor:pointer;margin-right:8px}
+.inbox-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.inbox-btn .cnt{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#d62f3f;color:#fff;font:700 11px/18px var(--f);text-align:center}
+.inbox-pop{position:fixed;right:12px;top:64px;z-index:1000;width:min(380px,calc(100% - 24px));max-height:min(70vh,520px);overflow:auto;
+  border-radius:16px;padding:12px;background:var(--panel,#0f2858);border:1px solid var(--hair2,rgba(148,163,200,.3));box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.inbox-pop[hidden]{display:none}
+.inbox-pop h3{margin:4px 6px 10px;font-size:16px}
+.inbox-pop ul{list-style:none;margin:0;padding:0}
+.inbox-pop li{padding:10px;border-radius:10px;margin-bottom:6px;background:var(--sub);border:1px solid var(--hair)}
+.inbox-pop li.unread{border-color:rgba(240,217,143,.55)}
+.inbox-pop li b{display:block;font-size:14px}
+.inbox-pop li span{display:block;font-size:13px;opacity:.9;margin-top:2px}
+.inbox-pop li time{display:block;font-size:11.5px;opacity:.65;margin-top:4px}
+.inbox-pop .note{font-size:12px;opacity:.75;margin:8px 6px 0}
+:root[data-theme="light"] .inbox-pop{background:#fff}
+
+/* selects in panel headers keep their natural width */
+.panel .ph select{width:auto;max-width:240px;min-width:140px}
+.o0{order:0}
+/* grid/flex items must be allowed to shrink, or a map's intrinsic width widens the page on phones */
+.grid>*,.stack>*,.cols2>*{min-width:0}
+.map{max-width:100%}
+/* dialogs are light: keep their form text readable */
+dialog .sos-types label{color:#1b2540;background:#fff;border-color:#d7dcea}
+dialog .sos-types label:has(input:checked){border-color:#d62f3f;background:#fff1f2;color:#7a0d16}
+dialog .fld>span{color:#3b4a6b}
+dialog .fld input,dialog .fld select,dialog .fld textarea,dialog .stops-tbl input{background:#fff;color:#111827;border:1px solid #c9cfe0;border-radius:10px;padding:10px 12px;font:500 15px var(--f,system-ui)}
+dialog .fld input::placeholder{color:#8a93a8}
+/* the fleet table wraps instead of being clipped */
+:root #fleet td,:root #tra td,:root #trh td{white-space:normal!important}
+#fleet td .mut,#fleet td .fresh{display:block}

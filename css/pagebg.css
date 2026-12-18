@@ -1,0 +1,46 @@
+/* SafeRide full-page animated background (see js/bg.js). Sits behind all content on every page. */
+.pgbg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.pgbg.in{position:absolute}
+.pgbg i{position:absolute;border-radius:50%}
+.pgbg .g1{width:70vmax;height:70vmax;left:-22vmax;top:-26vmax;background:radial-gradient(circle,rgba(42,93,176,.55),transparent 66%)}
+.pgbg .g2{width:62vmax;height:62vmax;right:-20vmax;bottom:-24vmax;background:radial-gradient(circle,rgba(220,184,104,.34),transparent 66%)}
+.pgbg .g3{width:46vmax;height:46vmax;left:34%;top:30%;background:radial-gradient(circle,rgba(58,120,216,.22),transparent 66%)}
+.pgbg svg{position:absolute;inset:0;width:100%;height:100%}
+.pgbg .gr path{fill:none;stroke:#7ea8ff;stroke-opacity:.12;stroke-width:3}
+.pgbg .rt{fill:none;stroke:#dcb868;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:3 12;opacity:.6}
+.pgbg .st{fill:#081a3d;stroke:#f0d98f;stroke-width:2.4;opacity:.85}
+.pgbg .bus{fill:#f0d98f;filter:drop-shadow(0 0 8px rgba(240,217,143,.95));offset-distance:0%}
+.pgbg .b1{offset-path:path("M-100 700 C 200 780 380 520 700 560 S 1100 760 1350 540 S 1600 300 1720 330")}
+.pgbg .b2{offset-path:path("M-100 200 C 250 120 420 360 760 300 S 1150 80 1400 240 S 1600 400 1720 380");offset-distance:35%}
+.pgbg .b3{offset-path:path("M300 -60 C 360 220 640 330 600 560 S 760 820 900 980");offset-distance:60%}
+.pgbg.in{opacity:.7}
+
+/* dashboards: let the background show through the centre area (it used to be a dark wash) */
+:root:not([data-theme="light"]) body main{background:linear-gradient(180deg,rgba(2,6,15,.18),rgba(2,6,15,.1)) !important}
+
+/* light theme: softer */
+:root[data-theme="light"] .pgbg .g1{background:radial-gradient(circle,rgba(143,184,255,.5),transparent 66%)}
+:root[data-theme="light"] .pgbg .g2{background:radial-gradient(circle,rgba(220,184,104,.45),transparent 66%)}
+:root[data-theme="light"] .pgbg .g3{background:radial-gradient(circle,rgba(143,184,255,.22),transparent 66%)}
+:root[data-theme="light"] .pgbg .gr path{stroke:#1d3b6c;stroke-opacity:.07}
+:root[data-theme="light"] .pgbg .rt{stroke:#b8892b;opacity:.5}
+:root[data-theme="light"] .pgbg .st{fill:#fffdf8;stroke:#b8892b}
+:root[data-theme="light"] .pgbg .bus{fill:#b8892b;filter:drop-shadow(0 0 6px rgba(184,137,43,.6))}
+
+@media (prefers-reduced-motion:no-preference){
+  .pgbg .g1{animation:pg-a 28s ease-in-out infinite alternate}
+  .pgbg .g2{animation:pg-b 34s ease-in-out infinite alternate}
+  .pgbg .g3{animation:pg-c 40s ease-in-out infinite alternate}
+  .pgbg .rt{animation:pg-dash 3s linear infinite}
+  .pgbg .st{transform-box:fill-box;transform-origin:center;animation:pg-pulse 3.6s ease-in-out infinite}
+  .pgbg .st:nth-of-type(2){animation-delay:.7s}.pgbg .st:nth-of-type(3){animation-delay:1.4s}.pgbg .st:nth-of-type(4){animation-delay:2.1s}.pgbg .st:nth-of-type(5){animation-delay:2.8s}
+  .pgbg .b1{animation:pg-run 38s linear infinite}
+  .pgbg .b2{animation:pg-run 46s linear infinite;animation-delay:-16s}
+  .pgbg .b3{animation:pg-run 32s linear infinite;animation-delay:-19s}
+}
+@keyframes pg-a{to{transform:translate(14vmax,12vmax) scale(1.15)}}
+@keyframes pg-b{to{transform:translate(-14vmax,-10vmax) scale(1.12)}}
+@keyframes pg-c{to{transform:translate(-10vmax,8vmax) scale(.85)}}
+@keyframes pg-dash{to{stroke-dashoffset:-30}}
+@keyframes pg-pulse{50%{transform:scale(1.6);opacity:.5}}
+@keyframes pg-run{from{offset-distance:0%}to{offset-distance:100%}}

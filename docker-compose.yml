@@ -1,0 +1,76 @@
+# SafeRide backend on one VPS: MySQL + API (HTTPS through Caddy) + GPS TCP service on port 5023.
+# 1) cp server/.env.example server/.env  and fill it in (DB_PASSWORD, JWT_SECRET, CORS_ORIGIN, ...)
+# 2) export API_DOMAIN=api.your-domain.com MYSQL_ROOT_PASSWORD=...   (or put them in a .env file next to this one)
+# 3) docker compose up -d --build
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: saferide
+      MYSQL_USER: ${DB_USER:-saferide}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    command: ["--default-time-zone=+00:00"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./server/saferide_schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      retries: 12
+
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: server/.env
+    environment:
+      DB_HOST: mysql
+      DB_USER: ${DB_USER:-saferide}
+      DB_PASSWORD: ${DB_PASSWORD}
+      TRUST_PROXY: "1"
+      VAPID_KEY_FILE: /data/vapid.json
+    volumes:
+      - app-data:/data
+    depends_on:
+      mysql: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 30s
+
+  gps:
+    build: .
+    restart: unless-stopped
+    command: ["node", "tcp/gps-tcp-server.js"]
+    env_file: server/.env
+    environment:
+      DB_HOST: mysql
+      DB_USER: ${DB_USER:-saferide}
+      DB_PASSWORD: ${DB_PASSWORD}
+      TCP_HOST: 0.0.0.0
+      TCP_HEALTH_HOST: 127.0.0.1
+    ports:
+      - "5023:5023"          # trackers connect here (raw TCP, GT06)
+    depends_on:
+      mysql: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5024/ || exit 1"]
+      interval: 30s
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?set API_DOMAIN, e.g. api.example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [api]
+
+volumes:
+  mysql-data:
+  app-data:
+  caddy-data:

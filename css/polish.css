@@ -1,0 +1,130 @@
+/* SafeRide polish: loaded last on every dashboard page */
+
+/* Fleet road: golden lines and a moving bus, no background */
+.roadwrap{position:relative;width:100%;height:64px;margin-top:16px;overflow:hidden;background:none;border:0}
+.roadwrap .rroad{position:absolute;left:0;right:0;bottom:0;height:22px;box-sizing:border-box;background:none;border-top:2px solid #dcb868;border-bottom:2px solid rgba(220,184,104,.45)}
+.roadwrap .rroad::before{display:none}
+.roadwrap .rdash{position:absolute;left:0;right:0;top:10px;height:3px;background:repeating-linear-gradient(90deg,#dcb868 0 26px,transparent 26px 52px);animation:rdash 1s linear infinite}
+@keyframes rdash{to{background-position:-52px 0}}
+.roadwrap .rbus{position:absolute;bottom:20px;left:-90px;width:84px;height:auto;animation:rdrive 8s linear infinite}
+@keyframes rdrive{from{left:-90px}to{left:calc(100% + 20px)}}
+.roadwrap .rwheel{transform-box:fill-box;transform-origin:center;animation:rspin .6s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.roadwrap .rbus,.roadwrap .rdash,.roadwrap .rwheel{animation:none}}
+
+/* Logout: ghost / outlined, readable on the dark top bar */
+.out{background:transparent !important;color:#f0d98f !important;border:1px solid rgba(240,217,143,.6) !important;font:600 12px var(--mono) !important;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:8px 16px}
+.out:hover{background:rgba(240,217,143,.12) !important;border-color:#f0d98f !important}
+
+/* Card accents: colour only means status */
+.kpi{border-left:1px solid rgba(148,163,200,.16) !important}
+.kpi::before{display:none !important}
+.kpi.ok{border-top:4px solid #3ddc97 !important}
+.kpi.crit{border-top:4px solid #ff6b6b !important}
+
+/* Status chip for offline buses */
+.pill.nosig{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;color:#c9d3e6;background:rgba(107,122,144,.2);border:1px solid rgba(107,122,144,.45)}
+.pill.nosig::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Table rows: hover state */
+tbody tr{transition:background .18s}
+tbody tr:hover{background:rgba(148,163,200,.08) !important}
+:root[data-theme="light"] tbody tr:hover{background:rgba(8,26,61,.05) !important}
+
+/* Grouped alerts */
+.feed li.grp{display:block;background:none;border:0;padding:6px 2px 0}
+.feed li.grp .gh{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.feed li.grp .gh span,.feed li.grp .gh b{display:inline;font:inherit;color:inherit}
+.feed li.vall{display:block;background:none;border:0;padding:4px 0 0}
+.feed li.vall .link{width:100%;background:transparent;border:1px dashed var(--bd2);border-radius:10px;padding:9px 14px;color:#f0d98f;font:600 13px var(--f);cursor:pointer}
+.feed li.vall .link:hover{border-color:#dcb868}
+
+/* Small screens */
+@media (max-width:640px){.roadwrap{height:56px}.roadwrap .rbus{width:70px}}
+
+/* Stat cards: cleaner hierarchy and status dots */
+.kpis .kpi{padding:22px 24px;border-radius:16px;transition:transform .2s,box-shadow .2s}
+.kpis .kpi:hover{transform:translateY(-2px);box-shadow:0 16px 32px -18px rgba(0,0,0,.6)}
+.kpis .kpi small{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:8px}
+.kpis .kpi small::before{content:"";width:7px;height:7px;border-radius:50%;background:#dcb868;flex-shrink:0}
+.kpis .kpi.ok small::before{background:#3ddc97}
+.kpis .kpi.crit small::before{background:#ff6b6b}
+.kpis .kpi b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:44px;font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:12px 0 6px;font-variant-numeric:lining-nums tabular-nums}
+.kpis .kpi span{font-size:13px;opacity:.8}
+
+/* Light theme: navy road (matches the logo) with the gold bus */
+:root[data-theme="light"] .roadwrap .rroad{border-top-color:#334155;border-bottom-color:rgba(51,65,85,.35)}
+:root[data-theme="light"] .roadwrap .rdash{background:repeating-linear-gradient(90deg,#d4a72c 0 26px,transparent 26px 52px)}
+:root[data-theme="light"] .roadwrap .rbus [fill="#dcb868"]{fill:#f5b400}
+:root[data-theme="light"] .roadwrap .rbus [fill="#8a6a16"]{fill:#0b2d5b}
+:root[data-theme="light"] .roadwrap .rbus [fill="#0a1a36"]{fill:#0b2d5b}
+
+/* Light theme: stronger status lines so they read on cream */
+:root[data-theme="light"] .kpi.ok{border-top-color:#16a34a !important}
+:root[data-theme="light"] .kpi.crit{border-top-color:#dc2626 !important}
+
+/* Driver: call button */
+.pax-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.pax-row .pax{font-size:16px}
+.pax-row .pax b{font-size:30px;margin-left:10px;font-variant-numeric:tabular-nums}
+.callbtn{display:block;margin:14px auto 0;max-width:260px;text-align:center;padding:12px 16px;border-radius:12px;border:1.5px solid #f0d98f;color:#f0d98f;font:700 15px Inter,system-ui,sans-serif;text-decoration:none}
+.callbtn:hover{background:rgba(240,217,143,.1)}
+:root[data-theme="light"] .callbtn{color:#8a6410;border-color:#b8892b}
+:root[data-theme="light"] .callbtn:hover{background:rgba(184,137,43,.1)}
+
+/* Call request button and icon */
+.callbtn{background:transparent;cursor:pointer}
+.ic.call{background:rgba(240,217,143,.18);color:#f0d98f}
+
+/* Trip status: waiting state */
+.pill.amber{color:#fcd34d;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35)}
+/* Complaint detail panel */
+.cdlg{width:min(560px,calc(100vw - 24px));border:1px solid rgba(220,184,104,.35);border-radius:18px;background:#0f1f38;color:#e8edf8;padding:0;box-shadow:0 30px 80px -20px #000}
+.cdlg::backdrop{background:rgba(4,12,32,.7)}
+.cdh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid rgba(148,163,200,.18)}
+.cdh h2{font:700 20px Georgia,serif;margin:0}
+.cdbody{padding:18px 20px;display:grid;gap:14px}
+.cdgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.cdgrid span{display:block;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.cdgrid b{font-size:15px;word-break:break-word}
+.cdtext{padding:12px 14px;border-radius:12px;background:rgba(4,12,32,.45);border-left:3px solid #f0d98f;line-height:1.5;white-space:pre-wrap}
+.cdlbl{font:600 13px system-ui,sans-serif;color:var(--dim)}
+.cdtpl{display:flex;flex-wrap:wrap;gap:8px}
+#cdReply{width:100%;background:rgba(4,12,32,.5);color:inherit;border:1px solid rgba(148,163,200,.25);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical}
+.cdchk{font-size:14px;display:flex;align-items:center;gap:8px}
+.cdfoot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid rgba(148,163,200,.18)}
+@media (max-width:560px){.cdgrid{grid-template-columns:1fr}}
+:root[data-theme="light"] .cdlg{background:#fffdf6;color:#081a3d}
+:root[data-theme="light"] #cdReply{background:#fff;color:#081a3d}
+
+/* Complaint panel: readable, fixed header, scrolling body */
+.cdlg{max-height:88vh;flex-direction:column;overflow:hidden;background:linear-gradient(170deg,#132b52,#0a1a38);color:#f4f7ff;border:1px solid rgba(240,217,143,.45);box-shadow:0 30px 80px -20px #000}
+.cdh{flex:0 0 auto;background:linear-gradient(90deg,rgba(240,217,143,.18),rgba(240,217,143,.02));border-bottom:1px solid rgba(240,217,143,.25)}
+.cdh h2{color:#f0d98f;font-size:22px}
+.cdh .x{color:#f0d98f;background:transparent;border:1px solid rgba(240,217,143,.5);border-radius:10px;width:34px;height:34px;font-size:20px;cursor:pointer}
+.cdbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:18px 22px}
+.cdgrid{background:rgba(4,12,32,.45);border:1px solid rgba(240,217,143,.18);border-radius:14px;padding:14px 16px}
+.cdgrid span{color:#c3cfe8;font-size:11px}
+.cdgrid b{color:#ffffff;font-size:16px}
+.cdtext{background:rgba(4,12,32,.7);color:#ffffff;font-size:17px;line-height:1.55;border-left:4px solid #f0d98f;border-radius:12px;padding:14px 16px}
+.cdlbl{color:#f0d98f;font-size:15px;font-weight:700}
+.cdtpl .btn.ghost{color:#f0d98f;border:1.5px solid rgba(240,217,143,.65);background:rgba(240,217,143,.06);font-weight:600;padding:8px 14px;border-radius:999px}
+.cdtpl .btn.ghost:hover{background:rgba(240,217,143,.18)}
+#cdReply{color:#ffffff;font-size:16px;line-height:1.5;background:rgba(4,12,32,.75);border:1px solid rgba(240,217,143,.4);border-radius:12px;padding:12px 14px}
+#cdReply::placeholder{color:#9fb0cc}
+#cdReply:focus{outline:2px solid #f0d98f;outline-offset:2px}
+.cdchk{color:#e8edf8;font-size:15px}
+.cdchk input{width:18px;height:18px;accent-color:#f0d98f}
+.cdfoot{flex:0 0 auto;background:rgba(4,12,32,.5);border-top:1px solid rgba(240,217,143,.25)}
+.cdfoot .btn.ghost{color:#f0d98f;border:1.5px solid rgba(240,217,143,.65);background:transparent;font-weight:600;border-radius:999px;padding:10px 20px}
+.cdfoot .btn:not(.ghost){color:#081a3d;font-weight:800;border-radius:999px;padding:11px 22px;background:linear-gradient(180deg,#f5e3a6,#dcb868)}
+@media (max-width:560px){.cdgrid{grid-template-columns:1fr}}
+#cdReply{box-sizing:border-box;max-width:100%}
+
+/* Office reply shown to the student */
+.reply{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(220,184,104,.14);border-left:3px solid #f0d98f}
+.reply b{display:block;color:#f0d98f;font-size:13px;margin-bottom:2px}
+.reply span{color:inherit;font-size:14.5px}
+/* the box is only shown (as a flex column) while it is open; closed, it stays hidden */
+.cdlg[open]{display:flex}
+.cdlg:not([open]){display:none}

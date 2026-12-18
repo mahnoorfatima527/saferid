@@ -1,0 +1,41 @@
+# SafeRide VPS services when the website + HTTP API run on VERCEL:
+#   gps    - the persistent TCP listener for the J16 / GT06 tracker (port 5023, raw TCP; cannot run on Vercel)
+#   worker - the GPS monitor: automatic alerts, source switching, stop notifications, migrations (no timers on Vercel)
+# Both write to the SAME hosted MySQL database the Vercel API uses (DB_HOST, DB_SSL=true).
+#   1) cp server/.env.example server/.env  and fill it in (same DB_* and VAPID_PRIVATE_JWK as on Vercel)
+#   2) docker compose -f deploy/docker-compose.vps.yml up -d --build
+#   3) open TCP port 5023 in the VPS firewall; point the J16 at  <VPS public IP>,5023  (docs/HARDWARE_VERIFICATION.md)
+services:
+  gps:
+    build: { context: .., dockerfile: Dockerfile }
+    restart: unless-stopped
+    command: ["node", "tcp/gps-tcp-server.js"]
+    env_file: ../server/.env
+    environment:
+      TCP_HOST: 0.0.0.0
+      TCP_HEALTH_HOST: 0.0.0.0
+    ports:
+      - "5023:5023"                 # trackers connect here
+      - "127.0.0.1:5024:5024"       # health check, local only
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5024/ || exit 1"]
+      interval: 30s
+
+  worker:
+    build: { context: .., dockerfile: Dockerfile }
+    restart: unless-stopped
+    command: ["node", "worker.js"]
+    env_file: ../server/.env
+    environment:
+      WORKER_HEALTH_HOST: 0.0.0.0
+      VAPID_KEY_FILE: /data/vapid.json
+    ports:
+      - "127.0.0.1:5025:5025"       # health check, local only
+    volumes:
+      - worker-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5025/ || exit 1"]
+      interval: 30s
+
+volumes:
+  worker-data:

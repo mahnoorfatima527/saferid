@@ -1,0 +1,28 @@
+# secrets - never commit
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+server/vapid.json
+*.pem
+*.key
+
+# Vercel link data and local tooling
+.vercel
+node_modules/
+npm-debug.log*
+*.log
+
+# database dumps contain personal data (CNIC, phone numbers, photos, password hashes)
+*backup*.sql
+*.sql.gz
+backups/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+dist/

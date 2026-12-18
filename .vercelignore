@@ -1,0 +1,25 @@
+# Vercel gets: the public site (copied to dist/ by "npm run build") and the API function (api/index.js + server/app.js,
+# server/lib, server/routes). Only dist/ is served as files. The TCP tracker service, the worker, tests, SQL and docs stay out.
+server/node_modules
+server/tests
+server/tcp
+server/tools
+server/worker.js
+server/create-admin.js
+server/test-sms.js
+server/vapid.json
+server/.env
+server/.env.*
+server/*.sql
+database
+deploy
+docs
+dist
+node_modules
+.env
+.env.*
+*.sql
+*.ps1
+Dockerfile
+docker-compose.yml
+.dockerignore

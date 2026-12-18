@@ -1,0 +1,101 @@
+/* SafeRide night-route theme: carries the sign-in page (navy map, gold route, glass card) through every page. Loaded last. */
+:root:not([data-theme="light"]) body{background:
+  radial-gradient(900px 520px at 88% -8%,rgba(220,184,104,.16),transparent 70%),
+  radial-gradient(800px 600px at -10% 40%,rgba(42,93,176,.28),transparent 70%),
+  linear-gradient(rgba(4,12,32,.82),rgba(4,12,32,.94)),url(../assets/map-tiles.svg) center/cover fixed,var(--ink)}
+.top{background:rgba(4,12,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:0;position:sticky;top:0;z-index:20}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold-soft) 50%,var(--gold) 80%,transparent);opacity:.7}
+.top::before{content:"";position:absolute;bottom:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--gold-soft);box-shadow:0 0 14px 4px rgba(240,217,143,.6)}
+.eyebrow{font:600 14px var(--f);letter-spacing:0;text-transform:none;color:var(--gold-soft)}
+.head h1{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.035em;position:relative;padding-bottom:16px}
+.head h1::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:84px;border-radius:3px;background:linear-gradient(90deg,var(--gold-soft),var(--gold-deep))}
+.head .sub{font-size:17px;max-width:62ch;color:var(--mist)}
+.panel,.kpi{border-radius:22px;background:linear-gradient(160deg,rgba(29,59,108,.55),rgba(8,26,61,.62));border-color:rgba(220,184,104,.22);border-top-color:rgba(240,217,143,.55);box-shadow:0 18px 50px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
+.ph h2{font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.ph h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(220,184,104,.18)}
+.kpi b,.kpi strong{color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.btn:not(.ghost):not(.danger){background:linear-gradient(180deg,var(--gold-soft),var(--gold-deep));color:var(--ink);font-weight:700;border-color:transparent;box-shadow:0 8px 22px -10px rgba(220,184,104,.7)}
+.tab{border-radius:999px}.tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:var(--ink);border-color:transparent;font-weight:700}
+tbody tr{transition:background .2s}tbody tr:hover{background:rgba(220,184,104,.08)}
+th{color:var(--gold-soft);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  :root:not([data-theme="light"]) body{animation:sr-drift 90s linear infinite alternate}
+  .top::before{animation:sr-route 7s 1s cubic-bezier(.45,.05,.3,1) 1 both}
+  .head h1::after{animation:sr-bar 1s .5s cubic-bezier(.2,.7,.2,1) both}
+  .panel:nth-of-type(2),.kpi:nth-child(2){animation-delay:.12s}.panel:nth-of-type(3),.kpi:nth-child(3){animation-delay:.24s}.panel:nth-of-type(n+4),.kpi:nth-child(n+4){animation-delay:.36s}
+  .panel:hover{transform:translateY(-3px);border-color:rgba(240,217,143,.5);box-shadow:0 26px 60px -24px rgba(0,0,0,.8),0 0 0 1px rgba(220,184,104,.15)}
+}
+@keyframes sr-drift{to{background-position:0 0,0 0,0 0,60% 30%,0 0}}
+@keyframes sr-route{from{left:0;opacity:1}to{left:calc(100% - 8px);opacity:0}}
+@keyframes sr-bar{from{width:0}}
+@media (max-width:640px){.head h1{font-size:28px}.panel,.kpi{border-radius:18px}}
+/* ===== Top card (the greeting / title card on the student, driver, admin and About pages) =====
+   Full length: a band behind the card stretches across the whole page (on admin, the whole area beside the sidebar).
+   The text itself stays in the normal column, so it always lines up with the cards below, whatever the page width.
+   Slimmer: less height, smaller heading, shorter road.
+   ":root:root:root" only raises the selector's strength so these rules beat the older styles inside each page. */
+:root{--side:0px}
+body.has-side{--side:240px}
+@media (min-width:768px) and (max-width:1099px){body.has-side{--side:72px}}
+@media (max-width:767px){body.has-side{--side:0px}}
+:root:root:root .head{
+  --bandw:calc(100vw - var(--side));
+  margin:-26px 0 18px!important;
+  padding:14px 0 6px!important;
+  overflow:visible!important;isolation:isolate;
+  background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+}
+:root:root:root .head::after{display:none!important}
+:root:root:root .head::before{
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:var(--bandw);transform:translateX(-50%);
+  background:linear-gradient(135deg,rgba(15,40,88,.7),rgba(8,26,61,.55));border-bottom:1px solid rgba(148,163,200,.18);
+}
+:root:root[data-theme="light"] .head::before{background:linear-gradient(120deg,#ffffff,#fbf7ec);border-bottom:1px solid rgba(184,137,43,.35)}
+:root:root:root .head h1{font-size:clamp(24px,2.6vw,34px);padding-bottom:12px}
+:root:root:root .head h1::after{width:64px}
+:root:root:root .head .eyebrow{margin-bottom:4px}
+:root:root:root .head .sub{font-size:15px;line-height:1.45;margin:6px 0 0}
+
+/* road and bus: the road runs edge to edge, the bus drives IN the lane (wheels on the road, not on its edge line) */
+:root:root:root .head .roadwrap{width:var(--bandw);height:46px;margin:8px 0 0 calc(50% - var(--bandw)/2);container-type:inline-size}
+:root:root:root .head .roadwrap .rroad{height:20px;background:rgba(2,8,24,.38)}
+:root:root[data-theme="light"] .head .roadwrap .rroad{background:rgba(8,26,61,.07)}
+:root:root:root .head .roadwrap .rdash{top:8px}
+:root:root:root .head .roadwrap .rbus{
+  left:0;bottom:11px;width:78px;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));
+  will-change:transform;
+  animation:rdrive2 14s linear infinite,rbob .45s ease-in-out infinite alternate;
+}
+/* the tyres were the same colour as the dark page, so the wheels vanished: give them a rim */
+:root:root:root .head .roadwrap .rbus circle[fill="#081a3d"]{stroke:#6f8cc4;stroke-width:1.6}
+/* moves with transform (smooth) instead of "left" (choppy), across the real width of the road */
+@keyframes rdrive2{from{transform:translateX(-120px)}to{transform:translateX(calc(100cqw + 40px))}}
+@keyframes rbob{from{translate:0 0}to{translate:0 -1.2px}}
+@supports not (width:1cqw){@keyframes rdrive2{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 40px))}}}
+@media (prefers-reduced-motion:reduce){:root:root:root .head .roadwrap .rbus{animation:none;left:calc(50% - 39px)}}
+@media (max-width:640px){
+  :root:root:root .head h1{font-size:24px}
+  :root:root:root .head .sub{font-size:14px}
+  :root:root:root .head .roadwrap{height:42px}
+  :root:root:root .head .roadwrap .rbus{width:66px;bottom:11px}
+}
+
+/* ===== Light theme: deeper navy header and sidebar, readable tab labels =====
+   The bar was fading to a lighter royal blue, and the tab labels used a grey-blue made for light backgrounds. */
+:root:root[data-theme="light"] .top{background:linear-gradient(180deg,#040c20,#071a3d)}
+:root:root[data-theme="light"] .side{background:linear-gradient(180deg,#040c20,#061634)}
+:root:root[data-theme="light"] .snav a{color:#c3cfe8}
+:root:root[data-theme="light"] .snav a:hover{color:#f0d98f}
+:root:root[data-theme="light"] .snav a[aria-current]{color:#dcb868}
+
+/* Light theme road: a navy strip with gold dashes (matches the navy top bar), and a gold bus with a navy base */
+:root:root[data-theme="light"] .head .roadwrap{height:58px}
+:root:root[data-theme="light"] .head .roadwrap .rroad{height:16px;background:linear-gradient(180deg,#143b72,#0b2d5b);border:0;border-radius:6px;box-shadow:0 3px 10px -4px rgba(11,45,91,.55)}
+:root:root[data-theme="light"] .head .roadwrap .rroad::before{display:none}
+:root:root[data-theme="light"] .head .roadwrap .rdash{top:7px;height:2px;background:repeating-linear-gradient(90deg,#dcb868 0 22px,transparent 22px 44px);opacity:1}
+:root:root[data-theme="light"] .head .roadwrap .rbus{bottom:14px;width:70px;filter:drop-shadow(0 4px 4px rgba(11,45,91,.25))}
+:root:root[data-theme="light"] .head .roadwrap .rbus [fill="#dcb868"]{fill:#e8b82e}
+:root:root[data-theme="light"] .head .roadwrap .rbus [fill="#8a6a16"]{fill:#0b2d5b}
+:root:root[data-theme="light"] .head .roadwrap .rbus [fill="#0a1a36"]{fill:#0b2d5b}
+:root:root[data-theme="light"] .head .roadwrap .rbus circle[fill="#081a3d"]{fill:#0b2d5b;stroke:#dcb868;stroke-width:1.6}

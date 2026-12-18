@@ -1,0 +1,40 @@
+/* Dual GPS indicators and device management. Uses the existing SafeRide variables and pill styles. */
+.gps-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.gps-kv>div{padding:10px 12px;border-radius:12px;background:var(--sub);border:1px solid var(--hair);min-width:0}
+.gps-kv>div>span{display:block;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.gps-kv b{display:block;font-size:14px;font-weight:700;word-break:break-word}
+.gps-kv b small{display:block;font-weight:500;font-size:11.5px;color:var(--dim)}
+.gdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;background:#6b7a90}
+.gdot.on{background:#3ddc97;box-shadow:0 0 0 3px rgba(61,220,151,.18)}
+.gdot.warn{background:#ffb84d}
+.gdot.off{background:#ff6b6b}
+.gsrc{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;
+  color:#081a3d;background:linear-gradient(135deg,#f5e3a6,#dcb868);border:1px solid rgba(220,184,104,.6)}
+.gsrc.phone{background:linear-gradient(135deg,#cfe0ff,#8fb8ff)}
+.gsrc.none{color:#c9d3e6;background:rgba(107,122,144,.2);border-color:rgba(107,122,144,.45)}
+.gsrc.last{color:#fcd34d;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
+.gps-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.gps-actions .btn{min-height:44px}
+.dev-tbl td{vertical-align:top}
+.dev-tbl td select{min-width:150px;max-width:100%}
+.dev-tbl .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dev-imei{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.lm-note{font-variant-numeric:tabular-nums}
+.hist-tbl{width:100%;font-size:12.5px}
+.hist-tbl td,.hist-tbl th{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line, #e2e8f0)}
+dialog.wide{width:min(860px,calc(100% - 24px))}
+dialog.wide .db{max-height:min(78vh,720px);overflow:auto}
+dialog.wide .hist-wrap{overflow-x:auto}
+@media (max-width:700px){
+  .gps-kv{grid-template-columns:1fr 1fr}
+  .dev-tbl thead{display:none}
+  .dev-tbl tr{display:block;padding:10px 0;border-bottom:1px solid var(--hair)}
+  .dev-tbl td{display:block;border:0;padding:4px 0}
+  .dev-tbl .acts{justify-content:flex-start}
+}
+@media (max-width:380px){.gps-kv{grid-template-columns:1fr}}
+/* street map container: same look as .map, without the .map svg rule that would stretch Leaflet's own SVG layers */
+.map-street{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--bd);aspect-ratio:16/10;background:#081a3d;box-shadow:0 14px 30px rgba(2,8,24,.4);z-index:0}
+.map-street .leaflet-container{background:#0f2447;font-family:inherit}
+.map-street .osm-bus{background:none;border:0}
+@media (max-width:600px){.map-street{aspect-ratio:auto;height:clamp(240px,50vh,380px)}}

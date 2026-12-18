@@ -1,0 +1,22 @@
+# GPS monitor / automatic alerts, for the Vercel setup (the API on Vercel cannot run timers).
+# sudo cp deploy/systemd/saferide-worker.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now saferide-worker
+[Unit]
+Description=SafeRide worker (GPS monitor, automatic alerts)
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=saferide
+WorkingDirectory=/opt/saferide/server
+ExecStart=/usr/bin/node worker.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

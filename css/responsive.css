@@ -1,0 +1,59 @@
+/* SafeRide responsive layer.
+   Only changes LAYOUT (columns, wrapping, the menu drawer, scrolling).
+   Fonts, colours, sizes and spacing stay exactly as on the desktop website. */
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,svg,video,canvas{max-width:100%}
+body{overflow-x:hidden}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+select,input,textarea,button{max-width:100%}
+input,select,textarea{font-size:16px} /* stops iPhone zooming when a field is tapped */
+
+/* ---------- tablets and phones: stack columns, keep everything else ---------- */
+@media (max-width:900px){
+  .grid,.hero{grid-template-columns:minmax(0,1fr)!important}
+  .card{width:100%;max-width:560px;margin-inline:auto}
+  .pillars{grid-template-columns:minmax(0,1fr)!important}
+  .stabs{flex-wrap:wrap}
+  .top .who{flex-wrap:wrap;justify-content:flex-end}
+
+  /* admin: side menu becomes a drawer opened by the menu button */
+  .side{position:fixed;top:0;bottom:0;left:0;transform:translateX(-102%);transition:transform .25s ease;z-index:120;overflow-y:auto}
+  .nav-open .side{transform:none}
+  .has-side main,.has-side .top,.has-side footer{margin-left:0}
+  .scrim{position:fixed;inset:0;background:rgba(2,6,15,.6);z-index:110;display:none}
+  .nav-open .scrim{display:block}
+}
+
+/* ---------- phones: fewer columns where cards get cramped ---------- */
+@media (max-width:600px){
+  /* stat cards stay in ONE row at normal size; swipe sideways to see the rest */
+  .kpis{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;padding-bottom:6px;grid-template-columns:none}
+  .kpis > .kpi{flex:0 0 78%;max-width:78%;scroll-snap-align:start}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f{grid-template-columns:minmax(0,1fr)}
+  .roles{flex-wrap:wrap}
+  .map{height:clamp(240px,50vh,380px)}
+  .pillars .pl{min-width:0}
+  .pin{display:none}
+  nav[aria-label="Main"]{flex-wrap:wrap;gap:10px}
+}
+@media (max-width:380px){
+  .kpis > .kpi{flex:0 0 86%;max-width:86%}
+  .stats{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- respect reduced-motion settings ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ---------- alert list on phones: each row stacks neatly, times and links stay readable ---------- */
+@media (max-width:600px){
+  .feed li{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 12px}
+  .feed li > *{min-width:0}
+  .feed li .time,.feed li small,.feed li time{white-space:nowrap;
+    margin-left:auto}
+  .feed li a{white-space:nowrap}
+  .feed li b,.feed li strong{overflow-wrap:anywhere}
+}

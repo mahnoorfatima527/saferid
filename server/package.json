@@ -1,0 +1,35 @@
+{
+  "name": "saferide-server",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "tcp": "node tcp/gps-tcp-server.js",
+    "migrate": "node lib/migrate.js",
+    "create-admin": "node create-admin.js",
+    "simulate:tracker": "node tools/simulate-tracker.js",
+    "test": "node --test tests/unit.test.js tests/policy.test.js",
+    "test:integration": "node --test --test-concurrency=1 tests/integration.test.js tests/production.test.js",
+    "test:all": "node --test --test-concurrency=1 tests/unit.test.js tests/policy.test.js tests/integration.test.js tests/production.test.js tests/browser.test.js tests/vercel.test.js",
+    "worker": "node worker.js",
+    "provision-drivers": "node tools/provision-drivers.js",
+    "vapid": "node tools/vapid.js",
+    "test:browser": "node --test --test-concurrency=1 tests/browser.test.js",
+    "test:vercel": "node --test --test-concurrency=1 tests/vercel.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.9.7",
+    "nodemailer": "^10.6.7"
+  },
+  "description": "SafeRide API server, GPS tracker (GT06/J16) TCP service and MySQL migrations",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

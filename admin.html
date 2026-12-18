@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SafeRide Admin</title>
+<meta name="description" content="SafeRide GPS bus tracking system.">
+<link rel="icon" href="assets/favicon.png">
+<script>try{var t=localStorage.getItem("sr_theme");if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/light-theme.css">
+<style id="dark-theme-inline">
+/* SafeRide dark theme v3: sans-serif headings, several accent colours, sidebar unchanged. */
+
+/* ---- headings: one clean sans-serif font ---- */
+:root:not([data-theme="light"]) h1,
+:root:not([data-theme="light"]) h2,
+:root:not([data-theme="light"]) .head h1{
+  font-family:var(--f);
+  font-weight:800;
+  letter-spacing:-.025em;
+}
+:root:not([data-theme="light"]) .head{
+  background:linear-gradient(135deg,rgba(15,40,88,.7),rgba(8,26,61,.55));
+  border:1px solid rgba(148,163,200,.18);
+  border-radius:22px;
+  box-shadow:0 24px 50px -30px rgba(0,0,0,.7);
+}
+:root:not([data-theme="light"]) .head::after{display:none}
+:root:not([data-theme="light"]) .head h1{
+  font-size:clamp(34px,4.4vw,52px);
+  color:#ffffff;
+  margin:0 0 16px;
+}
+:root:not([data-theme="light"]) .head h1::after{
+  background:linear-gradient(90deg,#7dd3fc,#60a5fa);
+  height:3px;
+  width:72px;
+}
+/* eyebrow: plain sans text in teal, not monospace */
+:root:not([data-theme="light"]) .eyebrow{
+  font:600 14px var(--f);
+  letter-spacing:0;
+  text-transform:none;
+  color:#7dd3fc;
+}
+:root:not([data-theme="light"]) .eyebrow::before{background:#7dd3fc}
+:root:not([data-theme="light"]) .head .sub{
+  color:#c3cde3;
+  font-size:17px;
+  line-height:1.65;
+  margin:0;
+}
+
+/* ---- stat cards: each gets its own accent colour ---- */
+:root:not([data-theme="light"]) .kpi{
+  background:linear-gradient(160deg,rgba(15,40,88,.6),rgba(8,26,61,.7));
+  border:1px solid rgba(148,163,200,.16);
+  border-radius:18px;
+}
+:root:not([data-theme="light"]) .kpi:nth-child(1){border-left:3px solid #fbbf24}
+:root:not([data-theme="light"]) .kpi:nth-child(2){border-left:3px solid #7dd3fc}
+:root:not([data-theme="light"]) .kpi:nth-child(3){border-left:3px solid #f87171}
+:root:not([data-theme="light"]) .kpi:nth-child(4){border-left:3px solid #60a5fa}
+:root:not([data-theme="light"]) .kpi span,
+:root:not([data-theme="light"]) .kpi small{
+  font:600 13px var(--f);
+  letter-spacing:0;
+  text-transform:none;
+  color:#b9c6e2;
+}
+:root:not([data-theme="light"]) .kpi b{
+  font:800 34px var(--f);
+  color:#ffffff;
+}
+
+/* ---- cards and their titles ---- */
+:root:not([data-theme="light"]) .panel{
+  background:linear-gradient(160deg,rgba(15,40,88,.55),rgba(8,26,61,.68));
+  border:1px solid rgba(148,163,200,.16);
+  border-top:2px solid rgba(125,211,252,.5);
+  border-radius:20px;
+  box-shadow:0 22px 50px -28px rgba(0,0,0,.8);
+}
+:root:not([data-theme="light"]) .ph h2{
+  font:700 18px var(--f);
+  letter-spacing:-.01em;
+  text-transform:none;
+  color:#ffffff;
+}
+:root:not([data-theme="light"]) .ph h2::before{
+  background:#7dd3fc;
+  box-shadow:0 0 0 4px rgba(125,211,252,.16);
+}
+
+/* ---- buttons and table ---- */
+:root:not([data-theme="light"]) .btn:not(.ghost):not(.danger){
+  font-weight:700;
+  background:linear-gradient(135deg,#fde68a,#f59e0b);
+  color:#1c1500;
+}
+:root:not([data-theme="light"]) th{
+  font:600 12.5px var(--f);
+  letter-spacing:0;
+  text-transform:none;
+  color:#93c5fd;
+  border-bottom:1px solid rgba(148,163,200,.25);
+}
+:root:not([data-theme="light"]) td{
+  color:#e8edf8;
+  border-bottom:1px solid rgba(148,163,200,.1);
+}
+
+/* v4: stronger selectors so these rules win over older styles */
+:root:not([data-theme="light"]) .panel .ph h2{
+  font:700 18px var(--f) !important;
+  letter-spacing:-.01em !important;
+  text-transform:none !important;
+  color:#ffffff !important;
+}
+:root:not([data-theme="light"]) .panel table th,
+:root:not([data-theme="light"]) table thead th{
+  font:600 12.5px var(--f) !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+  color:#93c5fd !important;
+}
+
+/* v5: darker centre area behind the cards, so the cards stand out */
+:root:not([data-theme="light"]) main{
+  background:linear-gradient(180deg,rgba(2,6,15,.55),rgba(2,6,15,.42));
+  min-height:100svh;
+}
+
+/* v6: card titles (ALL ALERTS, BUS RECORDS) and table headers */
+:root:not([data-theme="light"]) .panel > .ph > h2{
+  font:700 20px var(--f) !important;
+  letter-spacing:-.01em !important;
+  text-transform:none !important;
+  color:#f8fafc !important;
+  gap:12px !important;
+}
+:root:not([data-theme="light"]) .panel > .ph > h2::before{
+  width:4px !important;
+  height:20px !important;
+  border-radius:4px !important;
+  background:linear-gradient(180deg,#7dd3fc,#38bdf8) !important;
+  box-shadow:0 0 12px rgba(125,211,252,.5) !important;
+}
+:root:not([data-theme="light"]) .panel table th{
+  font:600 13px var(--f) !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+  color:#93c5fd !important;
+}
+
+/* v8: containers, refined. Even spacing, one accent, consistent corners. */
+:root:not([data-theme="light"]) .head{
+  background:linear-gradient(135deg,rgba(15,40,88,.7),rgba(8,26,61,.55)) !important;
+  border:1px solid rgba(148,163,200,.18) !important;
+  border-radius:20px !important;
+  box-shadow:0 20px 44px -30px rgba(0,0,0,.75) !important;
+  padding:26px 28px 22px !important;
+  margin-bottom:18px !important;
+}
+:root:not([data-theme="light"]) .panel,
+:root:not([data-theme="light"]) .kpi{
+  background:linear-gradient(160deg,rgba(15,40,88,.55),rgba(8,26,61,.7)) !important;
+  border:1px solid rgba(148,163,200,.16) !important;
+  border-top:2px solid rgba(125,211,252,.45) !important;
+  border-radius:20px !important;
+  box-shadow:0 18px 40px -28px rgba(0,0,0,.8) !important;
+  padding:22px 24px !important;
+  margin-bottom:18px !important;
+}
+:root:not([data-theme="light"]) .kpi{border-top:2px solid rgba(125,211,252,.3) !important}
+:root:not([data-theme="light"]) .panel > .ph{
+  margin-bottom:18px !important;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(148,163,200,.12);
+}
+:root:not([data-theme="light"]) .panel > .ph > h2{
+  font-size:19px !important;
+  color:#f8fafc !important;
+}
+:root:not([data-theme="light"]) .panel > .ph > h2::before{
+  background:#7dd3fc !important;
+  box-shadow:0 0 10px rgba(125,211,252,.45) !important;
+}
+:root:not([data-theme="light"]) .panel table th{
+  font-size:12.5px !important;
+  color:#93c5fd !important;
+}
+
+/* v9: cards that have a title directly under .panel (e.g. FLEET STATUS), and fitting tables */
+:root:not([data-theme="light"]) .panel > h2{
+  font:700 19px var(--f) !important;
+  letter-spacing:-.01em !important;
+  text-transform:none !important;
+  color:#f8fafc !important;
+  margin:0 0 18px !important;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(148,163,200,.12);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+:root:not([data-theme="light"]) .panel > h2::before{
+  content:"";
+  width:4px;
+  height:20px;
+  border-radius:4px;
+  background:#7dd3fc;
+  box-shadow:0 0 10px rgba(125,211,252,.45);
+}
+:root:not([data-theme="light"]) .tw{overflow-x:auto}
+:root:not([data-theme="light"]) .tw table{min-width:0}
+:root:not([data-theme="light"]) td{white-space:nowrap}
+:root:not([data-theme="light"]) td:last-child{white-space:normal}
+
+/* v10: bring back gold as a brand accent (title bars, heading underline, card top edge) */
+:root:not([data-theme="light"]) .head h1::after{
+  background:linear-gradient(90deg,#f0d98f,#b8892b) !important;
+  box-shadow:0 0 12px rgba(240,217,143,.45) !important;
+}
+:root:not([data-theme="light"]) .panel > .ph > h2::before,
+:root:not([data-theme="light"]) .panel > h2::before{
+  background:linear-gradient(180deg,#f0d98f,#b8892b) !important;
+  box-shadow:0 0 10px rgba(240,217,143,.45) !important;
+}
+:root:not([data-theme="light"]) .panel,
+:root:not([data-theme="light"]) .kpi{
+  border-top:2px solid rgba(240,217,143,.5) !important;
+}
+:root:not([data-theme="light"]) .kpi{border-top:2px solid rgba(240,217,143,.35) !important}
+
+/* v12: calmer, professional palette. Gold is the single accent; everything else is neutral. Green = live status only. */
+:root:not([data-theme="light"]) .kpi,:root:not([data-theme="light"]) .kpi:nth-child(n){border-left:1px solid rgba(148,163,200,.16) !important;border-top:2px solid rgba(240,217,143,.35) !important}
+:root:not([data-theme="light"]) .kpi:nth-child(n) b{color:#ffffff !important}
+:root:not([data-theme="light"]) .kpi span,
+:root:not([data-theme="light"]) .kpi small{color:#9aa9c7 !important}
+:root:not([data-theme="light"]) .eyebrow{color:#b9c6e2 !important}
+:root:not([data-theme="light"]) .eyebrow::before{background:#f0d98f !important}
+:root:not([data-theme="light"]) .panel table th{color:#9aa9c7 !important}
+:root:not([data-theme="light"]) .panel > .ph > h2,
+:root:not([data-theme="light"]) .panel > h2{color:#ffffff !important}
+
+</style>
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/night-route.css">
+<link rel="stylesheet" href="css/responsive-all.css">
+<style id="cdlg-safety">dialog.cdlg:not([open]){display:none !important}dialog.cdlg[open]{display:flex !important}dialog.cdlg[open]{position:fixed;inset:0;margin:auto;z-index:2147483000;max-height:min(88vh,calc(100dvh - 24px))}#cdMsg.bad{background:rgba(239,68,68,.18);color:#ffb4b4}#cdMsg.ok{background:rgba(61,220,151,.16);color:#9ff0c8}</style>
+<link rel="stylesheet" href="css/gps.css">
+<link rel="stylesheet" href="css/ops.css">
+</head>
+<body data-role="admin">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="SafeRide logo"><span class="vr" aria-hidden="true"></span><span><b>Safe<i>Ride</i></b><small>GPS Bus Tracking System</small></span></a>
+  <div class="who"><span class="chip"><i></i><span id="who">Signed in</span></span><a class="out" id="out" href="index.html">Log out</a></div>
+</div></header>
+
+<main id="main"><div class="wrap">
+  <div class="head"><div class="hrow"><div><p class="eyebrow">Transport office</p><h1>Fleet control</h1><p class="sub">A clear view of every bus, alert and account, with full control over students, buses and drivers.</p></div><span class="schip" id="schip"><i></i><span>All buses running normally</span></span></div>
+    <div class="roadwrap" id="roadwrap" aria-label="Fleet animation">
+        <div class="rroad"><div class="rdash"></div></div>
+      <svg class="rbus" viewBox="0 0 130 70" aria-hidden="true">
+        <rect x="4" y="8" width="118" height="44" rx="10" fill="#dcb868"/>
+        <rect x="4" y="44" width="118" height="6" fill="#8a6a16"/>
+        <rect x="14" y="16" width="26" height="18" rx="3" fill="#0a1a36"/>
+        <rect x="46" y="16" width="26" height="18" rx="3" fill="#0a1a36"/>
+        <rect x="78" y="16" width="26" height="18" rx="3" fill="#0a1a36"/>
+        <rect x="108" y="16" width="10" height="26" rx="3" fill="#0a1a36"/>
+        <circle cx="34" cy="56" r="11" fill="#081a3d"/>
+        <g class="rwheel"><circle cx="34" cy="56" r="5" fill="#b9c6e2"/><rect x="32.5" y="52" width="3" height="8" fill="#081a3d"/></g>
+        <circle cx="98" cy="56" r="11" fill="#081a3d"/>
+        <g class="rwheel"><circle cx="98" cy="56" r="5" fill="#b9c6e2"/><rect x="96.5" y="52" width="3" height="8" fill="#081a3d"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><small>Buses on road</small><b id="k1">0</b><span>live positions</span></div>
+    <div class="kpi ok"><small>Approved students</small><b id="k2">0</b><span id="k2s"></span></div>
+    <div class="kpi crit"><small>Open alerts</small><b id="k3">0</b><span id="k3s">SOS and automatic alerts</span></div>
+    <div class="kpi"><small>Complaints</small><b id="k4">0</b><span>private to admin</span></div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Sections" id="tabs">
+    <button class="tab" role="tab" data-t="ov" aria-selected="true">Overview</button>
+    <button class="tab" role="tab" data-t="rq" aria-selected="false">Requests <span class="n" id="nrq" hidden>0</span></button>
+    <button class="tab" role="tab" data-t="st" aria-selected="false">Students <span class="n" id="nas" hidden>0</span></button>
+    <button class="tab" role="tab" data-t="bu" aria-selected="false">Buses &amp; drivers</button>
+    <button class="tab" role="tab" data-t="gd" aria-selected="false">GPS devices</button>
+    <button class="tab" role="tab" data-t="tr" aria-selected="false">Trips <span class="n" id="ntr" hidden>0</span></button>
+    <button class="tab" role="tab" data-t="al" aria-selected="false">Emergencies &amp; alerts <span class="n" id="nal" hidden>0</span></button>
+    <button class="tab" role="tab" data-t="bl" aria-selected="false">Bus records</button>
+    <button class="tab" role="tab" data-t="cm" aria-selected="false">Complaints</button>
+  </div>
+
+  <section id="p-ov">
+    <div class="cols2">
+      <div class="stack">
+        <div class="panel"><div class="ph"><h2>Live fleet map</h2><span class="live"><i></i>Live</span></div><div class="map" id="map"></div><div class="legend" id="mapLegend"><span class="sample" id="mapNote">Bus positions come only from received GPS fixes.</span></div></div>
+        <div class="panel"><h2>Fleet status</h2><div class="tw"><table><thead><tr><th>Bus</th><th>Driver</th><th>Trip</th><th>GPS source</th><th>Location</th></tr></thead><tbody id="fleet"></tbody></table></div>
+          <p class="sample">Live = a fresh fix from the selected source. Stale = only an older fix, shown with its time. Unavailable = nothing received. The admin always sees the latest location, with or without a trip.</p></div>
+      </div>
+      <div class="panel"><div class="ph"><h2>Latest alerts</h2></div><ul class="feed" id="feed1"></ul></div>
+    </div>
+  </section>
+
+  <section id="p-rq" hidden>
+    <div class="panel">
+      <div class="ph"><h2>Sign up requests</h2><select id="rqf" aria-label="Show requests"><option value="pending">Pending</option><option value="declined">Declined</option><option value="approved">Approved</option><option value="all">All</option></select></div>
+      <p class="sample">Everyone who signs up appears here with the details they entered. Approve to let them sign in, or decline.</p>
+      <ul class="feed" id="rql"></ul>
+    </div>
+  </section>
+
+  <section id="p-st" hidden>
+    <div class="panel" id="acrPanel">
+      <div class="ph"><h2>Bus / stop change requests</h2><select id="acrf" aria-label="Show change requests"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All</option></select></div>
+      <p class="sample">Students cannot change their bus or stop themselves. Their requests wait here; approving updates the assignment, rejecting keeps it. The student is notified either way.</p>
+      <ul class="feed" id="acrl"></ul>
+    </div>
+    <div class="panel">
+      <h2 id="stH">Add a student</h2>
+      <form id="sf" class="formrow" novalidate>
+        <div><label for="sn">Full name</label><input id="sn" type="text"></div>
+        <div><label for="si">Student ID</label><input id="si" type="text" placeholder="CIT0XX"></div>
+        <div><label for="sd">Department</label><input id="sd" type="text" placeholder="CIT"></div>
+        <div><label for="sp">Phone</label><input id="sp" type="tel"></div>
+        <div><label for="sb">Bus</label><select id="sb"></select></div>
+        <div><button class="btn" type="submit" style="width:100%">Add student</button></div>
+      </form>
+      <div class="tw"><table><thead><tr><th>Student</th><th>Department</th><th>Bus and stop</th><th>Status</th><th></th></tr></thead><tbody id="stb"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h2>Assignment change history</h2>
+      <p class="sample">Every bus / stop change: chosen at sign-up, approved request or direct correction by the office.</p>
+      <div class="tw"><table><thead><tr><th>Time</th><th>Student</th><th>From</th><th>To</th><th>How</th><th>By</th></tr></thead><tbody id="ahb"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="p-bu" hidden>
+    <div class="panel">
+      <h2 id="bfH">Add a bus and driver</h2>
+      <form id="bf" class="formrow" novalidate>
+        <div><label for="bn">Bus name</label><input id="bn" type="text" placeholder="Bus 30"></div>
+        <div><label for="br">Route</label><input id="br" type="text" placeholder="R-30"></div>
+        <div><label for="bd">Driver</label><input id="bd" type="text"></div>
+        <div><label for="bp">Driver phone</label><input id="bp" type="tel"></div>
+        <div><button class="btn" type="submit" style="width:100%">Add bus</button></div>
+      </form>
+      <div class="tw"><table><thead><tr><th>Bus</th><th>Route</th><th>Driver</th><th>Students</th><th>GPS device</th><th>Tracking</th><th>Last location</th></tr></thead><tbody id="bub"></tbody></table></div>
+    </div>
+    <div class="panel" id="drvPanel" hidden>
+      <h2>Driver accounts</h2>
+      <p class="sample">Driver accounts are created here by the transport office (there is no public driver sign-up). Each driver controls only the bus assigned to them; the server checks this on every request.</p>
+      <form id="dvf" class="formrow" novalidate>
+        <div><label for="dvName">Full name</label><input id="dvName" type="text" maxlength="100" placeholder="Saim Bilal"></div>
+        <div><label for="dvPhone">Mobile</label><input id="dvPhone" type="tel" maxlength="13" placeholder="03XXXXXXXXX"></div>
+        <div><label for="dvUser">Username</label><input id="dvUser" type="text" maxlength="30" placeholder="saim.bilal" autocapitalize="off"></div>
+        <div><label for="dvBus">Bus</label><select id="dvBus"></select></div>
+        <div><button class="btn" type="submit" style="width:100%">Create driver account</button></div>
+      </form>
+      <div class="tw"><table><thead><tr><th>Driver</th><th>Bus</th><th>Status</th><th></th></tr></thead><tbody id="drv"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="p-gd" hidden>
+    <div class="panel">
+      <div class="ph"><h2>GPS devices</h2><span class="sample" id="gdSum"></span></div>
+      <p class="sample">Physical trackers (J16, GT06 protocol) report to the SafeRide GPS service over TCP. Register each tracker by its IMEI and assign it to a bus. The tracker is the primary GPS source; the driver's phone is used automatically when the tracker has no fresh position.</p>
+      <form id="gdf" class="formrow" novalidate>
+        <div><label for="gdImei">IMEI (15 digits)</label><input id="gdImei" type="text" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="865023073370427"></div>
+        <div><label for="gdLabel">Name</label><input id="gdLabel" type="text" maxlength="80" placeholder="J16 tracker"></div>
+        <div><label for="gdSim">SIM number (optional)</label><input id="gdSim" type="tel" maxlength="16" placeholder="+923XXXXXXXXX"></div>
+        <div><label for="gdBus">Bus</label><select id="gdBus"><option value="">Not assigned</option></select></div>
+        <div><button class="btn" type="submit" style="width:100%">Register device</button></div>
+      </form>
+      <div class="tw"><table class="dev-tbl"><thead><tr><th>Device</th><th>Bus</th><th>Status</th><th>Last communication</th><th>Last position</th><th>Signal / power</th><th></th></tr></thead><tbody id="gdb"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><h2>Unknown devices</h2></div>
+      <p class="sample">Trackers that tried to connect with an IMEI that is not registered or is deactivated. Nothing they send is stored.</p>
+      <ul class="feed" id="gdu"></ul>
+    </div>
+  </section>
+
+  <section id="p-tr" hidden>
+    <div class="panel">
+      <div class="ph"><h2>Active trips</h2></div>
+      <p class="sample">Started and ended by each bus's own driver. While a trip is active, parents of that bus can follow it live; ending the trip removes their access at once.</p>
+      <div class="tw"><table><thead><tr><th>Bus</th><th>Driver</th><th>Type</th><th>Started</th><th>Start position</th><th></th></tr></thead><tbody id="tra"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><h2>Trip history</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><select id="trfb" aria-label="Filter trips by bus"><option value="">All buses</option></select><select id="trft" aria-label="Filter trips by type"><option value="">All types</option><option value="regular">Regular college route</option><option value="fuel">Fuel / petrol</option><option value="workshop">Workshop / maintenance</option><option value="other">Other official movement</option></select></span></div>
+      <div class="tw"><table><thead><tr><th>Bus</th><th>Driver</th><th>Type</th><th>Started</th><th>Ended</th><th>Duration</th><th>Start / end position</th></tr></thead><tbody id="trh"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="p-al" hidden>
+    <div class="panel sos-centre">
+      <div class="ph"><h2>Manual SOS emergencies</h2><select id="emf" aria-label="Show emergencies"><option value="open">Open</option><option value="all">All (history)</option></select></div>
+      <p class="sample">Raised by a driver with the red SOS button. The alarm repeats until an admin acknowledges; the emergency stays here until it is resolved. Nothing is ever deleted.</p>
+      <ul class="feed" id="eml"></ul>
+    </div>
+    <div class="panel">
+      <div class="ph"><h2>Automatic tracker and GPS alerts</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><select id="alf" aria-label="Show alerts"><option value="open">Open</option><option value="all">All (history)</option><option value="recovered">Recovered</option><option value="resolved">Resolved</option></select><button class="btn ghost sm" id="clrA" type="button" title="Removes password-reset requests older than 7 days and resolved alerts older than the retention period">Tidy old history</button></span></div>
+      <p class="sample">Detected by the server: tracker offline, GPS signal lost, unexpected stop, over-speed, invalid GPS data, tracker alarms. One ongoing problem is one alert (repeats are counted); when it clears by itself it is marked recovered.</p>
+      <ul class="feed" id="feed2"></ul>
+    </div>
+  </section>
+
+  <section id="p-bl" hidden>
+    <div class="panel"><div class="ph"><h2>Bus records</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><select id="blf" aria-label="Filter by bus"><option value="">All buses</option></select><button class="btn ghost sm" id="clrB" type="button">Clear records</button></span></div>
+      <p class="mut" style="padding:0 16px">Latest positions of each bus from the selected GPS source (tracker or driver phone), about one every 30 seconds while the bus is live.</p>
+      <div class="tw"><table><thead><tr><th>Time</th><th>Bus</th><th>Driver</th><th>Speed</th><th>Source</th><th>Location</th></tr></thead><tbody id="blb"></tbody></table></div></div>
+  </section>
+
+  <section id="p-cm" hidden>
+    <div class="panel"><div class="ph"><h2>Complaints</h2><span class="sample">Visible to admin staff only.</span></div><ul class="feed" id="cmp"></ul></div>
+  </section>
+</div></main>
+<div id="sosOverlay" class="sos-overlay" role="alertdialog" aria-modal="true" aria-labelledby="sosOvT" hidden>
+  <div class="sos-box">
+    <p class="sos-tag">EMERGENCY</p>
+    <h2 id="sosOvT">SOS from a driver</h2>
+    <div id="sosOvList"></div>
+    <p class="sos-snd" id="sosSnd" hidden>The browser blocked the alarm sound. <button type="button" class="btn" id="sosSndBtn">Turn alarm sound on</button></p>
+  </div>
+</div>
+<div id="sosBar" class="sos-bar" role="status" hidden></div>
+<button type="button" id="armSound" class="arm-sound" hidden>Enable emergency alarm sound</button>
+<footer><div class="wrap">
+  <p>© <b>G-1</b> · 2024 Batch · Final Year Project</p>
+</div></footer>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/alertsound.js"></script>
+<script src="js/gmap-config.js"></script>
+<script src="js/livemap.js"></script>
+
+<script src="js/pages/admin-gps.js"></script>
+<script src="js/pages/admin.js"></script>
+<script src="js/pages/admin-ops.js"></script>
+<script src="js/inbox.js"></script>
+<script src="js/nav.js"></script>
+<dialog id="cmpDlg" class="cdlg" aria-labelledby="cdT" onclick="if(event.target===this)this.close()">
+  <div class="cdh"><h2 id="cdT">Complaint</h2><button type="button" class="x" id="cdX" aria-label="Close" onclick="document.getElementById('cmpDlg').close()">×</button></div>
+  <div class="cdbody">
+    <div class="cdgrid">
+      <div><span>Sender</span><b id="cdName">-</b></div>
+      <div><span>Username</span><b id="cdUser">-</b></div>
+      <div><span>Role</span><b id="cdRole">-</b></div>
+      <div><span>Bus</span><b id="cdBus">-</b></div>
+      <div><span>Phone</span><b id="cdPhone">-</b></div>
+      <div><span>Email</span><b id="cdEmail">-</b></div>
+      <div><span>Sent</span><b id="cdAt">-</b></div>
+    </div>
+    <div class="cdtext" id="cdText"></div>
+    <label class="cdlbl" for="cdReply">Reply to sender</label>
+    <div class="cdtpl">
+      <button type="button" class="btn ghost sm" data-tpl="Your complaint has been received. It will be resolved soon." onclick="document.getElementById('cdReply').value=this.dataset.tpl">Received</button>
+      <button type="button" class="btn ghost sm" data-tpl="Thank you. We are looking into this and will update you." onclick="document.getElementById('cdReply').value=this.dataset.tpl">Looking into it</button>
+      <button type="button" class="btn ghost sm" data-tpl="Your complaint has been resolved. Thank you for letting us know." onclick="document.getElementById('cdReply').value=this.dataset.tpl">Resolved</button>
+    </div>
+    <textarea id="cdReply" rows="3" maxlength="500" placeholder="Write a reply. It is sent by text and email."></textarea>
+    <label class="cdchk"><input type="checkbox" id="cdRes" checked> Mark as resolved after sending</label>
+    <p id="cdMsg" role="alert" hidden style="margin:12px 0 0;padding:10px 12px;border-radius:10px;font:600 14px/1.4 system-ui,sans-serif"></p>
+  </div>
+  <div class="cdfoot"><button type="button" class="btn ghost" id="cdClose" onclick="document.getElementById('cmpDlg').close()">Close</button><button type="button" class="btn" id="cdSend">Send reply</button></div>
+</dialog>
+<script>
+/* Complaint box safety net.
+   - The reply box must always open as a real pop-up (modal) above the whole page, so the header or any other layer can never sit on top of Close or Send reply.
+   - Close always works, even if another script is late or has an error. */
+(function(){
+  var d=document.getElementById('cmpDlg');if(!d)return;
+  function isModal(){try{return d.matches(':modal')}catch(e){return true}}
+  new MutationObserver(function(){ if(d.open&&!isModal()){ try{d.close()}catch(e){} try{d.showModal()}catch(e){} } }).observe(d,{attributes:true,attributeFilter:['open']});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#cdX,#cdClose');if(t&&d.open)d.close()},true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Automatic HTTPS (Let's Encrypt) for the API. Point an A record for API_DOMAIN at the VPS first.
+{$API_DOMAIN} {
+	encode gzip
+	reverse_proxy api:3000
+}
