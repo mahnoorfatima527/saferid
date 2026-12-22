@@ -104,8 +104,10 @@ function createApp({ db, serveSite = true } = {}) {
   const shape = u => Object.assign({}, u, { approved: !!u.approved, dept: u.dept || '', roll: u.roll || '', stop: u.stop == null ? null : u.stop });
 
   app.get('/api/health', h(async (q, r) => {
-    let dbOk = false; try { await db.query('SELECT 1'); dbOk = true; } catch (e) {}
-    r.status(dbOk ? 200 : 503).json({ ok: dbOk ? 1 : 0, db: dbOk, uptimeS: Math.round(process.uptime()), version: require('./package.json').version,
+    let dbOk = false, dbErr = null;
+    try { await db.query('SELECT 1'); dbOk = true; }
+    catch (e) { dbErr = { code: e.code || null, message: String(e.message || '').slice(0, 200) }; }
+    r.status(dbOk ? 200 : 503).json({ ok: dbOk ? 1 : 0, db: dbOk, dbErr, uptimeS: Math.round(process.uptime()), version: require('./package.json').version,
       runtime: process.env.VERCEL ? 'vercel' : 'node' });
   }));
   /* browser-safe settings: the Google Maps BROWSER key (restrict it by HTTP referrer), thresholds, which channels work */
