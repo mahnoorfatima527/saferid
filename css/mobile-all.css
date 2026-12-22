@@ -1,0 +1,120 @@
+/* SafeRide: mobile layout for every page (index, signup, about, driver,
+   student, admin). Desktop is unchanged. Uses the theme variables so light
+   and dark themes keep working. Loaded last on each page. */
+
+/* ---------- Base, all phone widths ---------- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg,video{max-width:100%;height:auto}
+input,select,textarea,button{font-size:16px} /* 16px stops iOS zooming on focus */
+
+/* ---------- Tablet and phone (760px and below) ---------- */
+@media (max-width:760px){
+
+  /* Header and navigation */
+  header.top .wrap{flex-wrap:wrap;gap:10px;padding:12px 14px}
+  header.top .brand{gap:8px}
+  header.top .brand img,header.top .blogo{width:34px;height:34px}
+  header.top .brand small{display:none}
+  header.top .vr{display:none}
+  header.top .navr,header.top .who{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  header.top .pill,header.top .out,header.top .btn{min-height:40px;padding:8px 12px;font-size:13px}
+  nav[aria-label="Main"]{flex-wrap:wrap;gap:10px}
+
+  /* Page container and headings */
+  .wrap{padding-left:14px;padding-right:14px}
+  .head{padding:18px 16px 12px}
+  .head h1,.hero h1,main h1{font-size:clamp(24px,7vw,32px);line-height:1.15;letter-spacing:-.02em}
+  .head .sub,.hero .lead,main .sub{font-size:14px;line-height:1.5}
+  .eyebrow{font-size:10.5px;letter-spacing:.12em}
+
+  /* Hero and sign-in or sign-up cards (index, signup) */
+  .wrap.hero{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:12px}
+  .wrap.hero .col{min-width:0}
+  .card{padding:18px;border-radius:18px;width:100%;max-width:100%}
+  .card h2{font-size:20px}
+  .formrow{grid-template-columns:minmax(0,1fr) !important;gap:12px}
+  .field{min-width:0}
+  .field input,.field select,.field textarea{width:100%;min-height:46px}
+  .btn{min-height:46px;width:100%;justify-content:center}
+  .btn.sm,.btn.ghost.sm{width:auto;min-height:40px}
+
+  /* Feature cards and team list (about, index) */
+  .feat,.team,.cards,.features{grid-template-columns:minmax(0,1fr) !important;gap:12px}
+  .feat li,.team li{min-width:0}
+
+  /* Dashboard summary cards: compact 2 x 2 grid */
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .kpi{padding:12px 13px;border-radius:14px}
+  .kpi small{font-size:9.5px;letter-spacing:.1em}
+  .kpi b{font-size:24px;margin-top:2px}
+  .kpi span{font-size:11.5px;line-height:1.35}
+
+  /* Tabs: one swipeable row */
+  .tabs{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;scrollbar-width:none;padding:4px;gap:4px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;scroll-snap-align:start;min-height:42px;padding:9px 14px;white-space:nowrap;font-size:13px}
+
+  /* Panels and grids: single column */
+  .grid,.cols2,.cdgrid{grid-template-columns:minmax(0,1fr) !important;gap:14px}
+  .stack{gap:14px;min-width:0}
+  .panel{padding:14px;border-radius:16px;min-width:0}
+  .ph{margin-bottom:10px;gap:8px}
+  .panel .ph h2,.panel h2{font-size:16px}
+  .panel p.sample,.panel > .sample{font-size:12px;line-height:1.45}
+  .map{height:230px;border-radius:14px}
+
+  /* Tables scroll sideways inside their own box */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+  .tw table{min-width:520px}
+
+  /* Slide-side feeds: alerts, complaints, requests, change requests, and
+     the student's own complaints. Each becomes a horizontal swipe row. */
+  #feed1,#cmp,#rql,#acrl,.feed.mycm{
+    display:flex;flex-direction:row;align-items:stretch;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    gap:10px;padding:2px 2px 10px;margin:0 -2px;
+    scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain
+  }
+  #feed1 > li,#cmp > li,#rql > li,#acrl > li,.feed.mycm > li{
+    flex:0 0 84%;max-width:84%;min-width:0;
+    scroll-snap-align:start;
+    display:grid;grid-template-columns:auto minmax(0,1fr);
+    gap:10px;align-items:start;padding:12px;border-radius:14px;white-space:normal
+  }
+  #feed1 > li > *,#cmp > li > *,#rql > li > *,#acrl > li > *,.feed.mycm > li > *{min-width:0;overflow-wrap:anywhere}
+  #feed1 .ic,#cmp .ic,#rql .ic,#acrl .ic,.feed.mycm .ic{width:32px;height:32px}
+  #feed1 b,#cmp b,#rql b,#acrl b,.feed.mycm b{font-size:14px;line-height:1.3}
+  #feed1 span,#cmp span,#rql span,#acrl span,.feed.mycm span{font-size:12.5px;line-height:1.4}
+  #feed1 time,#cmp time,#rql time,#acrl time,.feed.mycm time{grid-column:2;justify-self:start;font-size:10.5px}
+  #feed1 .acts,#cmp .acts,#rql .acts,#acrl .acts,.feed.mycm .acts{grid-column:1 / -1;justify-content:flex-start}
+  #feed1 .acts .btn,#cmp .acts .btn,#rql .acts .btn,#acrl .acts .btn,.feed.mycm .acts .btn{min-height:40px;padding:8px 12px;width:auto}
+
+  /* Group headers and "view all" rows span the whole swipe row */
+  #feed1 > li.grp,#cmp > li.grp,#rql > li.grp,#acrl > li.grp,
+  #feed1 > li.vall,#cmp > li.vall,#rql > li.vall,#acrl > li.vall{
+    flex:0 0 100%;max-width:100%;display:block;padding:4px 2px
+  }
+  /* Empty-state card fills the row */
+  #feed1 > li[style*="display:block"],#cmp > li[style*="display:block"],
+  #rql > li[style*="display:block"],#acrl > li[style*="display:block"]{flex:0 0 100%;max-width:100%}
+
+  /* Footer stacks */
+  footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+  footer p{flex-basis:auto}
+
+  /* Dialogs (complaint reply, SOS) fit the phone */
+  dialog[open]{width:calc(100vw - 20px);max-width:none;max-height:86vh;overflow:auto;border-radius:18px}
+  .sos-overlay .panel,.sos-overlay .card{max-width:100%}
+}
+
+/* ---------- Small phones (380px and below) ---------- */
+@media (max-width:380px){
+  .kpis{gap:8px}
+  .kpi b{font-size:21px}
+  .wrap{padding-left:12px;padding-right:12px}
+  #feed1 > li,#cmp > li,#rql > li,#acrl > li,.feed.mycm > li{flex-basis:88%;max-width:88%}
+}
