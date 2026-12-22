@@ -149,3 +149,16 @@ th{font:700 12.5px var(--f);letter-spacing:.05em;text-transform:uppercase;color:
   .navr .pill,.navr .btn{padding:8px 11px;font-size:10.5px}
   #feed1>li,#cmp>li,#rql>li,#acrl>li,.feed.mycm>li{flex-basis:88%;max-width:88%}
 }
+
+/* ================= Admin Settings: Account password fields ================= */
+/* The password inputs stay inside their panel on every screen size. */
+.srow>span{flex:0 1 300px;min-width:0;max-width:100%;display:flex;justify-content:flex-end}
+.srow input[type=password],.srow input[type=text]{width:100%;max-width:300px;min-width:0;box-sizing:border-box}
+.panel .btn#pwS,.panel .btn#saveS{max-width:100%}
+
+@media (max-width:760px){
+  .srow{flex-direction:column;align-items:stretch;gap:8px;padding:14px 2px}
+  .srow>span{flex:none;width:100%;max-width:none;justify-content:stretch}
+  .srow input[type=password],.srow input[type=text]{max-width:none;width:100%;min-height:46px}
+  .panel .btn#pwS,.panel .btn#saveS{width:100%;justify-content:center}
+}
