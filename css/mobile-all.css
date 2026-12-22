@@ -1,120 +1,151 @@
-/* SafeRide: mobile layout for every page (index, signup, about, driver,
-   student, admin). Desktop is unchanged. Uses the theme variables so light
-   and dark themes keep working. Loaded last on each page. */
+/* SafeRide: shared styles for every page. Loaded last.
+   Desktop changes: headings, table headings, logo, settings values.
+   Phone changes (760px and below and the student menu at 767px and below). */
 
-/* ---------- Base, all phone widths ---------- */
-html{-webkit-text-size-adjust:100%}
-body{overflow-x:hidden}
-img,svg,video{max-width:100%;height:auto}
-input,select,textarea,button{font-size:16px} /* 16px stops iOS zooming on focus */
+/* ================= Desktop and phone ================= */
 
-/* ---------- Tablet and phone (760px and below) ---------- */
+/* Logo never shrinks inside its link */
+img.blogo,.brand img,.sbrand img{flex:0 0 auto;width:auto;max-width:none;object-fit:contain}
+
+/* Panel headings: larger and clearer */
+.panel>h2,.ph h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.panel>h2::before,.ph h2::before{width:4px;height:22px}
+
+/* Table column headings: bold, gold, underlined */
+th{font:700 12.5px var(--f);letter-spacing:.05em;text-transform:uppercase;color:var(--gold-soft);
+   padding:11px 12px;border-bottom:2px solid var(--gold-deep);white-space:nowrap;background:rgba(220,184,104,.06)}
+:root[data-theme="light"] th{color:var(--gold-deep);background:rgba(184,137,43,.08)}
+
+/* Settings values: label left, value right */
+.srow,.sr,.kv{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.srow label,.sr label,.kv span{text-align:left}
+.srow b,.sr b,.kv b,.srow span.v,.sr span.v{text-align:right;margin-left:auto;max-width:62%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+
+/* Hero headline: two clear lines, gold second line */
+.hero h1{text-wrap:balance;line-height:1.08}
+.hero h1 em{display:block;margin-top:4px}
+.hero .lead{max-width:50ch}
+
+/* ================= Phone (760px and below) ================= */
 @media (max-width:760px){
 
-  /* Header and navigation */
-  header.top .wrap{flex-wrap:wrap;gap:10px;padding:12px 14px}
-  header.top .brand{gap:8px}
-  header.top .brand img,header.top .blogo{width:34px;height:34px}
-  header.top .brand small{display:none}
-  header.top .vr{display:none}
-  header.top .navr,header.top .who{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-  header.top .pill,header.top .out,header.top .btn{min-height:40px;padding:8px 12px;font-size:13px}
-  nav[aria-label="Main"]{flex-wrap:wrap;gap:10px}
+  body{overflow-x:hidden}
+  img,svg,video{max-width:100%}
+  input,select,textarea,button{font-size:16px}
 
-  /* Page container and headings */
-  .wrap{padding-left:14px;padding-right:14px}
-  .head{padding:18px 16px 12px}
-  .head h1,.hero h1,main h1{font-size:clamp(24px,7vw,32px);line-height:1.15;letter-spacing:-.02em}
-  .head .sub,.hero .lead,main .sub{font-size:14px;line-height:1.5}
-  .eyebrow{font-size:10.5px;letter-spacing:.12em}
+  /* ---- Sign in and sign up pages ---- */
+  .screen{min-height:100svh}
+  .screen .map{left:50%;top:0;height:100%;width:max(100%,calc(100svh * 1.8));max-width:none;transform:translateX(-50%)}
+  .screen::before{background:linear-gradient(180deg,rgba(4,12,32,.62) 0%,rgba(4,12,32,.42) 45%,rgba(4,12,32,.78) 100%)}
 
-  /* Hero and sign-in or sign-up cards (index, signup) */
-  .wrap.hero{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:12px}
-  .wrap.hero .col{min-width:0}
-  .card{padding:18px;border-radius:18px;width:100%;max-width:100%}
-  .card h2{font-size:20px}
+  nav{flex-wrap:wrap;row-gap:12px;padding-block:16px}
+  .brand{flex:1 1 auto;min-width:0}
+  .blogo{height:40px}
+  .vr{height:30px}
+  .bt b{font-size:22px}
+  .bt small{font-size:8px;letter-spacing:.2em}
+  .navr{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+  .lang{flex:none}
+  .lang button{padding:6px 10px;font-size:11px}
+  .navr .pill,.navr a.pill,.navr .btn{flex:none;padding:9px 14px;font-size:11px;min-height:38px}
+
+  .hero{row-gap:22px;padding-block:8px 28px}
+  .hero h1,h1{font-size:clamp(30px,9.2vw,40px);line-height:1.1;margin-bottom:16px}
+  .hero h1 em{margin-top:6px}
+  .lead{font-size:15px;line-height:1.7;padding-left:16px;margin-bottom:22px}
+  .eyebrow{font-size:10.5px;letter-spacing:.14em}
+
+  .card{padding:20px 18px;border-radius:18px;width:100%;max-width:100%}
+  .card h2{font-size:21px}
   .formrow{grid-template-columns:minmax(0,1fr) !important;gap:12px}
-  .field{min-width:0}
   .field input,.field select,.field textarea{width:100%;min-height:46px}
   .btn{min-height:46px;width:100%;justify-content:center}
   .btn.sm,.btn.ghost.sm{width:auto;min-height:40px}
 
-  /* Feature cards and team list (about, index) */
-  .feat,.team,.cards,.features{grid-template-columns:minmax(0,1fr) !important;gap:12px}
-  .feat li,.team li{min-width:0}
+  .feat,.team,.cards,.features,.pillars{grid-template-columns:minmax(0,1fr) !important;gap:12px}
 
-  /* Dashboard summary cards: compact 2 x 2 grid */
+  /* ---- Dashboard headings, summaries, tabs ---- */
+  .panel>h2,.ph h2{font-size:18px}
+  .head h1{font-size:clamp(24px,7vw,32px);line-height:1.15}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
   .kpi{padding:12px 13px;border-radius:14px}
   .kpi small{font-size:9.5px;letter-spacing:.1em}
   .kpi b{font-size:24px;margin-top:2px}
   .kpi span{font-size:11.5px;line-height:1.35}
-
-  /* Tabs: one swipeable row */
   .tabs{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
     scroll-snap-type:x proximity;scrollbar-width:none;padding:4px;gap:4px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:0 0 auto;scroll-snap-align:start;min-height:42px;padding:9px 14px;white-space:nowrap;font-size:13px}
-
-  /* Panels and grids: single column */
   .grid,.cols2,.cdgrid{grid-template-columns:minmax(0,1fr) !important;gap:14px}
   .stack{gap:14px;min-width:0}
   .panel{padding:14px;border-radius:16px;min-width:0}
   .ph{margin-bottom:10px;gap:8px}
-  .panel .ph h2,.panel h2{font-size:16px}
-  .panel p.sample,.panel > .sample{font-size:12px;line-height:1.45}
+  .panel p.sample,.panel>.sample{font-size:12px;line-height:1.45}
   .map{height:230px;border-radius:14px}
 
   /* Tables scroll sideways inside their own box */
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
   .tw table{min-width:520px}
+  th{padding:9px 10px;font-size:11.5px}
 
-  /* Slide-side feeds: alerts, complaints, requests, change requests, and
-     the student's own complaints. Each becomes a horizontal swipe row. */
+  /* Swipe-sideways feeds: alerts, complaints, requests, change requests, student complaints */
   #feed1,#cmp,#rql,#acrl,.feed.mycm{
-    display:flex;flex-direction:row;align-items:stretch;
-    overflow-x:auto;overflow-y:hidden;
-    scroll-snap-type:x mandatory;
-    gap:10px;padding:2px 2px 10px;margin:0 -2px;
-    scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;
-    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain
-  }
-  #feed1 > li,#cmp > li,#rql > li,#acrl > li,.feed.mycm > li{
-    flex:0 0 84%;max-width:84%;min-width:0;
-    scroll-snap-align:start;
-    display:grid;grid-template-columns:auto minmax(0,1fr);
-    gap:10px;align-items:start;padding:12px;border-radius:14px;white-space:normal
-  }
-  #feed1 > li > *,#cmp > li > *,#rql > li > *,#acrl > li > *,.feed.mycm > li > *{min-width:0;overflow-wrap:anywhere}
+    display:flex;flex-direction:row;align-items:stretch;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;gap:10px;padding:2px 2px 10px;margin:0 -2px;
+    scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  #feed1>li,#cmp>li,#rql>li,#acrl>li,.feed.mycm>li{
+    flex:0 0 84%;max-width:84%;min-width:0;scroll-snap-align:start;
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;
+    padding:12px;border-radius:14px;white-space:normal}
+  #feed1>li>*,#cmp>li>*,#rql>li>*,#acrl>li>*,.feed.mycm>li>*{min-width:0;overflow-wrap:anywhere}
   #feed1 .ic,#cmp .ic,#rql .ic,#acrl .ic,.feed.mycm .ic{width:32px;height:32px}
   #feed1 b,#cmp b,#rql b,#acrl b,.feed.mycm b{font-size:14px;line-height:1.3}
   #feed1 span,#cmp span,#rql span,#acrl span,.feed.mycm span{font-size:12.5px;line-height:1.4}
   #feed1 time,#cmp time,#rql time,#acrl time,.feed.mycm time{grid-column:2;justify-self:start;font-size:10.5px}
   #feed1 .acts,#cmp .acts,#rql .acts,#acrl .acts,.feed.mycm .acts{grid-column:1 / -1;justify-content:flex-start}
   #feed1 .acts .btn,#cmp .acts .btn,#rql .acts .btn,#acrl .acts .btn,.feed.mycm .acts .btn{min-height:40px;padding:8px 12px;width:auto}
+  #feed1>li.grp,#cmp>li.grp,#rql>li.grp,#acrl>li.grp,#feed1>li.vall,#cmp>li.vall,#rql>li.vall,#acrl>li.vall{
+    flex:0 0 100%;max-width:100%;display:block;padding:4px 2px}
+  #feed1>li[style*="display:block"],#cmp>li[style*="display:block"],#rql>li[style*="display:block"],#acrl>li[style*="display:block"]{flex:0 0 100%;max-width:100%}
 
-  /* Group headers and "view all" rows span the whole swipe row */
-  #feed1 > li.grp,#cmp > li.grp,#rql > li.grp,#acrl > li.grp,
-  #feed1 > li.vall,#cmp > li.vall,#rql > li.vall,#acrl > li.vall{
-    flex:0 0 100%;max-width:100%;display:block;padding:4px 2px
-  }
-  /* Empty-state card fills the row */
-  #feed1 > li[style*="display:block"],#cmp > li[style*="display:block"],
-  #rql > li[style*="display:block"],#acrl > li[style*="display:block"]{flex:0 0 100%;max-width:100%}
-
-  /* Footer stacks */
   footer .wrap{flex-direction:column;align-items:flex-start;gap:10px}
   footer p{flex-basis:auto}
-
-  /* Dialogs (complaint reply, SOS) fit the phone */
   dialog[open]{width:calc(100vw - 20px);max-width:none;max-height:86vh;overflow:auto;border-radius:18px}
-  .sos-overlay .panel,.sos-overlay .card{max-width:100%}
+
+  /* ---- Student and driver header: logo stays visible, links move into a menu button ---- */
+  header.top .wrap{flex-wrap:wrap;row-gap:10px;padding:12px 14px;position:relative}
+  header.top .brand{flex:1 1 auto;min-width:0;gap:8px}
+  header.top .brand img{height:36px}
+  header.top .brand small{display:none}
+  header.top .vr{display:none}
+  header.top .mnu-btn{order:0;margin-left:auto;display:inline-flex}
+  header.top .snav,header.top .who{display:none}
+  header.top.mnu-open .snav,header.top.mnu-open .who{display:flex}
+  header.top.mnu-open .snav{order:1;flex:1 1 100%;position:static;transform:none;
+    flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:8px;border-radius:14px;
+    background:rgba(10,26,54,.97);border:1px solid var(--bd2)}
+  header.top.mnu-open .snav a{flex-direction:row;justify-content:flex-start;padding:12px 14px;border-radius:10px;font-size:14px;border-top:0;border-bottom:0}
+  header.top.mnu-open .snav a[aria-current]{background:rgba(220,184,104,.12);border-top:0}
+  header.top.mnu-open .snav .bd{position:static;margin-left:auto}
+  header.top.mnu-open .who{order:2;flex:1 1 100%;flex-direction:column;align-items:stretch;gap:10px;padding:12px;border-radius:14px;
+    background:rgba(10,26,54,.97);border:1px solid var(--bd2)}
+  header.top.mnu-open .who .out{text-align:center;padding:10px;border-radius:10px;background:var(--gold);color:var(--ink);font-weight:700}
+  body.has-bar main{padding-bottom:0}
+  body.has-bar footer{padding-bottom:28px}
 }
 
-/* ---------- Small phones (380px and below) ---------- */
+/* Hamburger button: hidden on desktop, shown on phones */
+.mnu-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;
+  background:none;border:1px solid var(--bd2);color:var(--gold);cursor:pointer;flex:none}
+.mnu-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mnu-btn[aria-expanded="true"] svg path:nth-child(1){transform:translateY(5px) rotate(45deg);transform-origin:12px 12px}
+.mnu-btn[aria-expanded="true"] svg path:nth-child(2){opacity:0}
+.mnu-btn[aria-expanded="true"] svg path:nth-child(3){transform:translateY(-5px) rotate(-45deg);transform-origin:12px 12px}
+
 @media (max-width:380px){
   .kpis{gap:8px}
   .kpi b{font-size:21px}
   .wrap{padding-left:12px;padding-right:12px}
-  #feed1 > li,#cmp > li,#rql > li,#acrl > li,.feed.mycm > li{flex-basis:88%;max-width:88%}
+  .navr .pill,.navr .btn{padding:8px 11px;font-size:10.5px}
+  #feed1>li,#cmp>li,#rql>li,#acrl>li,.feed.mycm>li{flex-basis:88%;max-width:88%}
 }
