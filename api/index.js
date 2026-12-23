@@ -11,13 +11,13 @@ let handler = null, failed = null;
 module.exports = (req, res) => {
   if (!handler && !failed) {
     try { handler = createApp({ serveSite: false }).app; }
-    catch (e) { failed = e; console.error('SafeRide API could not start:', e.message); }
+    catch (e) { failed = e; console.error('SafeRide API could not start:', e.code || '', e.message); }
   }
   if (failed) {
     res.statusCode = 503;
     res.setHeader('Content-Type', 'application/json');
     res.setHeader('Cache-Control', 'no-store');
-    return res.end(JSON.stringify({ error: 'not_configured', detail: failed.code === 'NO_JWT_SECRET' ? 'JWT_SECRET is missing or too short in the Vercel environment.' : 'The API failed to start; see the function logs.' }));
+    return res.end(JSON.stringify({ error: 'not_configured', detail: failed.code === 'NO_JWT_SECRET' ? 'JWT_SECRET is missing or too short in the Vercel environment.' : 'The API failed to start; see the function logs.', ...(process.env.SHOW_START_ERROR === '1' ? { cause: String(failed.code || failed.name) + ': ' + String(failed.message).slice(0, 200) } : {}) }));
   }
   return handler(req, res);
 };
