@@ -16,7 +16,7 @@ function createStopNotifier({ db, notifier }) {
     if (!bus.route_id) return;
     const stops = await cached('s' + bus.route_id, 'SELECT id,stop_order,stop_name,lat,lng FROM route_stops WHERE route_id=? AND lat IS NOT NULL AND lng IS NOT NULL ORDER BY stop_order', [bus.route_id]);
     if (!stops.length) return;
-    const people = await cached('p' + bus.id, 'SELECT user_id,stop_id FROM students WHERE bus_id=? AND stop_id IS NOT NULL', [bus.id]);
+    const people = await cached('p' + bus.id, 'SELECT s.user_id,s.stop_id,u.phone FROM students s JOIN users u ON u.id=s.user_id WHERE s.bus_id=? AND s.stop_id IS NOT NULL AND u.status=\'approved\'', [bus.id]);
     const dist = {}; stops.forEach(s => { dist[s.id] = meters(lat, lng, +s.lat, +s.lng); });
     const first = stops[0].id, last = stops[stops.length - 1].id;
     let st = stopState[bus.id];
@@ -31,6 +31,16 @@ function createStopNotifier({ db, notifier }) {
       else if (d <= 1500 && d > 300 && prev !== undefined && d < prev && !st.sent[k + 'a']) { st.sent[k + 'a'] = 1;
         const m = Math.max(1, Math.round(d / 1000 / Math.max(sp, 15) * 60));
         notifier.pushTo(k, { title: 'Bus is coming', body: bn + ' is about ' + m + ' min from ' + stop.stop_name + '.', url: '/', type: 'stop' }).catch(() => {}); }
+    }
+    /* SMS once per student per trip when the bus is 10 minutes or less away.
+       Estimate = straight-line distance / current speed (at least 15 km/h). Sent only if the bus is not yet at the stop. */
+    for (const p of people) {
+      const stop = stops.find(x => x.id === p.stop_id), k = p.user_id, d = stop ? dist[stop.id] : 0;
+      if (!stop || !p.phone || st.sent[k + 't'] || d <= 300) continue;
+      const mins = (d / 1000) / Math.max(sp, 15) * 60;
+      if (mins > 10) continue;
+      st.sent[k + 't'] = 1;
+      notifier.sendStopSms(k, p.phone, 'SafeRide: ' + bn + ' is about ' + Math.max(1, Math.round(mins)) + ' min from ' + stop.stop_name + ' (' + hhmm(now) + ').').catch(() => {});
     }
     stops.forEach(s => { st.prev[s.id] = dist[s.id]; });
     if (sp < 3) {

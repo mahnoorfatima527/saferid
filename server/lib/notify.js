@@ -144,6 +144,12 @@ function createNotifier({ db, webpush, env = process.env, logger = console }) {
     return out;
   }
 
+  /* SMS to one student (stop approach). Logged in the notifications table like every other SMS. */
+  async function sendStopSms(userId, phone, msg) {
+    if (!smsOn || !phone) return 'not_configured';
+    return logSms(userId, null, phone, 'eta', msg, () => sendSms(phone, msg));
+  }
+
   /* send a new login to the person's registered phone and e-mail, and log each attempt (never the password) */
   async function sendLogin(userId, q, username, password) {
     const site = env.SITE_URL || 'http://localhost:' + (env.PORT || 3000);
@@ -171,8 +177,6 @@ function createNotifier({ db, webpush, env = process.env, logger = console }) {
     return sent;
   }
 
-  return { pushTo, notifyUsers, notifyAlert, notifyEmergency, sendLogin, replyToComplaint, adminIds, studentIdsOfBus,
+  return { pushTo, sendStopSms, notifyUsers, notifyAlert, notifyEmergency, sendLogin, replyToComplaint, adminIds, studentIdsOfBus,
     channels: () => ({ push: !!webpush.configured, sms: smsOn, email: !!mailer, calls: twilioOn }) };
 }
-
-module.exports = { createNotifier, INCIDENTS };
