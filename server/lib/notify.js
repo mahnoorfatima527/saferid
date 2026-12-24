@@ -180,3 +180,5 @@ function createNotifier({ db, webpush, env = process.env, logger = console }) {
   return { pushTo, sendStopSms, notifyUsers, notifyAlert, notifyEmergency, sendLogin, replyToComplaint, adminIds, studentIdsOfBus,
     channels: () => ({ push: !!webpush.configured, sms: smsOn, email: !!mailer, calls: twilioOn }) };
 }
+
+module.exports = { createNotifier, INCIDENTS };
